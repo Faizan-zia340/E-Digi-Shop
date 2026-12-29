@@ -22,8 +22,8 @@ const CategoryPage = () => {
   const cartItems = useSelector((state) => state.cart);
 
   //  Filter product by category
-  const filterProduct = getAllProduct.filter((obj) =>
-    obj.category.includes(categoryname)
+  const filterProduct = (getAllProduct || []).filter((obj) =>
+    String(obj.category || "").toLowerCase().includes(String(categoryname || "").toLowerCase())
   );
 
   //  Wishlist State
@@ -137,9 +137,9 @@ const CategoryPage = () => {
 
                       <div className="p-5">
                         <h2 className="text-lg font-semibold text-gray-800 mb-1">
-                          {title.length > 25
-                            ? title.substring(0, 25) + "..."
-                            : title}
+                          {displayTitle(title).length > 25
+                            ? displayTitle(title).substring(0, 25) + "..."
+                            : displayTitle(title)}
                         </h2>
                         <p className="text-[#8A5F00] font-bold text-lg mb-3">
                           {formatPrice(price)}
