@@ -7,6 +7,7 @@ const NoPage = () => {
   const { pathname } = useLocation();
   useEffect(() => {
     document.title = "404 Page Not Found | E-Digi Shop";
+    return () => { document.title = "E-Digi Shop | Electronics, Fashion, Books and Essentials"; };
   }, []);
 
   return (

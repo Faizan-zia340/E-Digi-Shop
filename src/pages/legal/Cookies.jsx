@@ -13,6 +13,7 @@ const sections = [
     points: [
       "Cart: the products in your cart, kept in local storage so your cart is still there when you come back.",
       "Wishlist: the products you saved, kept in local storage and, when you are signed in, with your account.",
+      "Try limits: a short record of recent sign in, signup and order tries, kept in local storage to slow down repeated attempts.",
       "Signed in details: basic profile details such as your name and email, kept in local storage so pages can show your account. Firebase Authentication also keeps your sign in state in browser storage so you stay signed in.",
     ],
   },
@@ -35,6 +36,7 @@ const Cookies = () => (
     title="Cookies and Browser Storage"
     intro="This page explains what E-Digi Shop stores in your browser, why it is needed and how you can remove it."
     sections={sections}
+    contact
     related={[
       { to: "/terms", label: "Terms and Conditions" },
       { to: "/returns", label: "Returns and Refunds" },

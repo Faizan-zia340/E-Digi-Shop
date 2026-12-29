@@ -1,3 +1,4 @@
+/* eslint-disable react/prop-types */
 const Logo = ({ size = 40, showText = true, textClassName = "text-2xl" }) => (
   <span className="inline-flex items-center gap-2.5">
     <svg width={size} height={size} viewBox="0 0 64 64" role="img" aria-label="E-Digi Shop logo" className="shrink-0">

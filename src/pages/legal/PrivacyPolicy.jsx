@@ -5,7 +5,7 @@ const sections = [
     heading: "Information we collect",
     points: [
       "Account details: your name and email address when you create an account. Your password is handled by Firebase Authentication. E-Digi Shop does not store your password.",
-      "Order details: your name, delivery address, pincode and mobile number, the items you ordered and the order total.",
+      "Order details: your name, email address, delivery address, pincode and mobile number, the items you ordered and the order total.",
       "Payment method selection: the option you choose at checkout, such as Cash on Delivery, JazzCash or Easypaisa.",
       "Wishlist items you save while signed in.",
     ],
@@ -34,7 +34,7 @@ const sections = [
   {
     heading: "Sharing",
     body: [
-      "We do not sell your personal information. It is shared only with the services needed to run the shop, such as Firebase for accounts and order records, and where we are required to share it by law.",
+      "We do not sell your personal information. It is shared only with the services needed to run the shop, such as Firebase for accounts and order records, and where we are required to share it by law. Some product and banner photos are loaded from Unsplash, so your browser contacts Unsplash to fetch those images.",
     ],
   },
   {
@@ -62,6 +62,7 @@ const PrivacyPolicy = () => (
     title="Privacy Policy"
     intro="This page explains, in plain words, what information E-Digi Shop collects when you create an account or place an order, why we need it and where it is stored."
     sections={sections}
+    contact
     related={[
       { to: "/terms", label: "Terms and Conditions" },
       { to: "/returns", label: "Returns and Refunds" },

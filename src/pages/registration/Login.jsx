@@ -107,7 +107,7 @@ const Login = () => {
             </button>
 
             <div className="text-center mb-4">
-              <span className="text-gray-800">Don't have an account? </span>
+              <span className="text-gray-800">Don&apos;t have an account? </span>
               <Link to="/signup" className="text-[#8A5F00] font-bold hover:underline">
                 Signup
               </Link>

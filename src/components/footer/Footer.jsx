@@ -48,6 +48,7 @@ const Footer = () => {
           {/* Facebook */}
           <a
             href="#"
+            aria-label="Facebook"
             className="hover:text-[#8A5F00] transform hover:scale-110 transition-all duration-300"
           >
             <svg
@@ -65,6 +66,7 @@ const Footer = () => {
           {/* Twitter */}
           <a
             href="#"
+            aria-label="Twitter"
             className="hover:text-[#8A5F00] transform hover:scale-110 transition-all duration-300"
           >
             <svg
@@ -82,6 +84,7 @@ const Footer = () => {
           {/* Instagram */}
           <a
             href="#"
+            aria-label="Instagram"
             className="hover:text-[#8A5F00] transform hover:scale-110 transition-all duration-300"
           >
             <svg
@@ -101,6 +104,7 @@ const Footer = () => {
           {/* LinkedIn */}
           <a
             href="#"
+            aria-label="LinkedIn"
             className="hover:text-[#8A5F00] transform hover:scale-110 transition-all duration-300"
           >
             <svg

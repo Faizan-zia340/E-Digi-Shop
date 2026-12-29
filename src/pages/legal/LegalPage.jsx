@@ -1,3 +1,4 @@
+/* eslint-disable react/prop-types */
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import Layout from "../../components/layout/Layout";
@@ -6,6 +7,7 @@ const LegalPage = ({ title, intro, sections, related, contact = false }) => {
   const relatedLinks = Array.isArray(related) ? related : [related];
   useEffect(() => {
     document.title = `${title} | E-Digi Shop`;
+    return () => { document.title = "E-Digi Shop | Electronics, Fashion, Books and Essentials"; };
   }, [title]);
   return (
   <Layout>
