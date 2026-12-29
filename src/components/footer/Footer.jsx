@@ -28,6 +28,16 @@ const Footer = () => {
           </Link>
         </p>
 
+        {/* Legal links */}
+        <nav aria-label="Legal" className="flex items-center gap-5 text-sm">
+          <Link to="/privacy-policy" className="text-gray-200 transition hover:text-accent hover:underline">
+            Privacy Policy
+          </Link>
+          <Link to="/cookies" className="text-gray-200 transition hover:text-accent hover:underline">
+            Cookies
+          </Link>
+        </nav>
+
         {/* Social Media Icons */}
         <div className="flex shrink-0 items-center gap-4 mt-4 sm:mt-0 justify-center sm:justify-end text-white">
           {/* Facebook */}

@@ -26,6 +26,8 @@ import { Toaster } from "react-hot-toast";
 import { ProtectedRouteForUser } from "./protectedRoute/ProtectedRouteForUser";
 import { ProtectedRouteForAdmin } from "./protectedRoute/ProtectedRouteForAdmin";
 import MyWishlist from "./pages/user/MyWishlist";
+import PrivacyPolicy from "./pages/legal/PrivacyPolicy";
+import Cookies from "./pages/legal/Cookies";
 import Chatbot from "./components/chatbot/Chatbot";
 
 
@@ -53,7 +55,8 @@ const AnimatedRoutes = () => {
     <AnimatePresence mode="wait">
       <Routes key={location.pathname} location={location}>
         <Route path="/" element={<PageWrapper><HomePage /></PageWrapper>} />
-        <Route path="/*" element={<PageWrapper><NoPage /></PageWrapper>} />
+        <Route path="/privacy-policy" element={<PageWrapper><PrivacyPolicy /></PageWrapper>} />
+        <Route path="/cookies" element={<PageWrapper><Cookies /></PageWrapper>} />
         <Route path="/productinfo/:id" element={<PageWrapper><ProductInfo /></PageWrapper>} />
         <Route path="/cart" element={<PageWrapper><CartPage /></PageWrapper>} />
        <Route path="/allproduct" element={<PageWrapper><AllProduct /></PageWrapper>} />
@@ -114,6 +117,8 @@ const AnimatedRoutes = () => {
             </PageWrapper>
           }
         />
+
+        <Route path="*" element={<PageWrapper><NoPage /></PageWrapper>} />
       </Routes>
     </AnimatePresence>
   );
