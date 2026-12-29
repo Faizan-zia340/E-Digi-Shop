@@ -68,7 +68,7 @@ const HeroSection = () => {
         className="w-full lg:w-1/2 flex flex-col justify-center text-left"
       >
         <h1 className="text-4xl lg:text-5xl font-extrabold text-ink mb-4 leading-tight">
-          Phones, laptops, clothes and books, <span className="text-accent">in one shop</span>
+          Phones, laptops, clothes and books, in one shop
         </h1>
 
         <motion.p
