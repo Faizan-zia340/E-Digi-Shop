@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { MessageCircle, Send, X } from "lucide-react";
 
 const ANSWERS = [
@@ -19,6 +19,10 @@ const Chatbot = () => {
   const [messages, setMessages] = useState([
     { from: "bot", text: "Hello, this is the E-Digi Shop help chat. What do you need?" },
   ]);
+  const endRef = useRef(null);
+  useEffect(() => {
+    if (open) endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+  }, [messages, open]);
   const send = (text) => {
     const value = text.trim();
     if (!value) return;
@@ -37,6 +41,7 @@ const Chatbot = () => {
             {messages.map((m, i) => (
               <p key={i} className={`max-w-[85%] rounded-2xl px-3 py-2 text-sm leading-relaxed ${m.from === "you" ? "ml-auto bg-accent text-ink" : "bg-white text-gray-700 shadow-sm"}`}>{m.text}</p>
             ))}
+            <div ref={endRef} />
           </div>
           <div className="flex flex-wrap gap-2 border-t p-3">
             {QUICK.map((q) => (
