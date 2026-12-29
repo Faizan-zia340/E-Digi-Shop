@@ -35,7 +35,11 @@ const Cookies = () => (
     title="Cookies and Browser Storage"
     intro="This page explains what E-Digi Shop stores in your browser, why it is needed and how you can remove it."
     sections={sections}
-    related={{ to: "/privacy-policy", label: "Privacy Policy" }}
+    related={[
+      { to: "/terms", label: "Terms and Conditions" },
+      { to: "/returns", label: "Returns and Refunds" },
+      { to: "/privacy-policy", label: "Privacy Policy" },
+    ]}
   />
 );
 

@@ -2,7 +2,8 @@ import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import Layout from "../../components/layout/Layout";
 
-const LegalPage = ({ title, intro, sections, related }) => {
+const LegalPage = ({ title, intro, sections, related, contact = false }) => {
+  const relatedLinks = Array.isArray(related) ? related : [related];
   useEffect(() => {
     document.title = `${title} | E-Digi Shop`;
   }, [title]);
@@ -33,12 +34,27 @@ const LegalPage = ({ title, intro, sections, related }) => {
           </section>
         ))}
 
-        <p className="mt-10 border-t border-ice pt-6 text-sm text-gray-600">
-          See also:{" "}
-          <Link to={related.to} className="font-semibold text-ink underline decoration-accent decoration-2 underline-offset-4 hover:text-[#8A5F00]">
-            {related.label}
-          </Link>
-        </p>
+        {contact && (
+          <section className="mt-9">
+            <h2 className="text-xl font-bold text-ink">Contact us</h2>
+            <p className="mt-3 leading-relaxed text-gray-700">
+              Email us at{" "}
+              <a href="mailto:edigishop@gmail.com" className="font-semibold text-ink underline decoration-accent decoration-2 underline-offset-4 hover:text-[#8A5F00]">
+                edigishop@gmail.com
+              </a>{" "}
+              or reach us as @edigishop. Please include the name and mobile number used for your order so we can find it quickly.
+            </p>
+          </section>
+        )}
+
+        <nav aria-label="Related pages" className="mt-10 flex flex-wrap gap-x-5 gap-y-2 border-t border-ice pt-6 text-sm text-gray-600">
+          <span>See also:</span>
+          {relatedLinks.map((link) => (
+            <Link key={link.to} to={link.to} className="font-semibold text-ink underline decoration-accent decoration-2 underline-offset-4 hover:text-[#8A5F00]">
+              {link.label}
+            </Link>
+          ))}
+        </nav>
       </article>
     </main>
   </Layout>

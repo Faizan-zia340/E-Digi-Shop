@@ -29,7 +29,13 @@ const Footer = () => {
         </p>
 
         {/* Legal links */}
-        <nav aria-label="Legal" className="flex items-center gap-5 text-sm">
+        <nav aria-label="Legal" className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm">
+          <Link to="/terms" className="text-gray-200 transition hover:text-accent hover:underline">
+            Terms
+          </Link>
+          <Link to="/returns" className="text-gray-200 transition hover:text-accent hover:underline">
+            Returns
+          </Link>
           <Link to="/privacy-policy" className="text-gray-200 transition hover:text-accent hover:underline">
             Privacy Policy
           </Link>

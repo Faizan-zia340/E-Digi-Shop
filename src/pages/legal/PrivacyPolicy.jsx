@@ -62,7 +62,11 @@ const PrivacyPolicy = () => (
     title="Privacy Policy"
     intro="This page explains, in plain words, what information E-Digi Shop collects when you create an account or place an order, why we need it and where it is stored."
     sections={sections}
-    related={{ to: "/cookies", label: "Cookies and browser storage" }}
+    related={[
+      { to: "/terms", label: "Terms and Conditions" },
+      { to: "/returns", label: "Returns and Refunds" },
+      { to: "/cookies", label: "Cookies and Browser Storage" },
+    ]}
   />
 );
 
