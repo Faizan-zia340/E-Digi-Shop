@@ -12,6 +12,7 @@ import { motion } from "framer-motion";
 import { Heart } from "lucide-react";
 import { fireDB } from "../../firebase/FirebaseConfig";
 import { doc, setDoc, deleteDoc } from "firebase/firestore";
+import { validCategory, validId } from "../../utils/security";
 
 const CategoryPage = () => {
   const { categoryname } = useParams();
@@ -23,9 +24,8 @@ const CategoryPage = () => {
   const cartItems = useSelector((state) => state.cart);
 
   //  Filter product by category
-  const filterProduct = (getAllProduct || []).filter((obj) =>
-    String(obj.category || "").toLowerCase().includes(String(categoryname || "").toLowerCase())
-  );
+  const safeCategory = validCategory(categoryname) ? String(categoryname).toLowerCase() : "";
+  const filterProduct = safeCategory ? (getAllProduct || []).filter((obj) => String(obj.category || "").toLowerCase() === safeCategory) : [];
 
   //  Wishlist State
   const [wishlist, setWishlist] = useState(
@@ -45,7 +45,7 @@ const CategoryPage = () => {
 
   //  Toggle Wishlist
   const toggleWishlist = async (id) => {
-    const pid = id.toString();
+    const pid = String(id); if (!validId(pid)) return;
 
     if (!user) {
       // Guest user (localStorage)
@@ -87,7 +87,7 @@ const CategoryPage = () => {
       <div className="py-10 bg-[#FAF8F3] min-h-[70vh]">
         {/*  Category Heading */}
         <h1 className="text-center text-3xl font-extrabold text-gray-800 mb-10 first-letter:uppercase">
-          {categoryname} Products
+          {safeCategory || "Unknown"} Products
         </h1>
 
         {loading && getAllProduct.length === 0 ? (

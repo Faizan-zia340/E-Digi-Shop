@@ -8,6 +8,7 @@ import { fireDB } from "../../firebase/FirebaseConfig";
 import toast from "react-hot-toast";
 import Loader from "../../components/loader/Loader";
 import AdminFormShell from "../../components/admins/AdminFormShell";
+import { validCategory, validId } from "../../utils/security";
 
 const categoryList = [
     {
@@ -64,6 +65,7 @@ const UpdateProductPage = () => {
 
     // Get Single Product Function
     const getSingleProductFunction = async () => {
+        if (!validId(id)) { toast.error("Invalid product"); navigate("/admin-dashboard"); return; }
         setLoading(true);
         try {
             const productTemp = await getDoc(doc(fireDB, "products", id))
@@ -88,6 +90,7 @@ const UpdateProductPage = () => {
     }
 
     const updateProduct = async () => {
+        if (!validId(id) || !validCategory(product.category)) return toast.error("Invalid product or category");
         setLoading(true)
         try {
 

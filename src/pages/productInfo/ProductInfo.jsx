@@ -6,6 +6,7 @@ import myContext from "../../context/myContext";
 import { useParams } from "react-router";
 import { fireDB } from "../../firebase/FirebaseConfig";
 import { doc, getDoc } from "firebase/firestore";
+import { validId } from "../../utils/security";
 import { ProductGridSkeleton } from "../../components/ui/States";
 import Loader from "../../components/loader/Loader";
 import { useDispatch, useSelector } from "react-redux";
@@ -23,6 +24,7 @@ const ProductInfo = () => {
   const getProductData = async () => {
     setLoading(true);
     try {
+      if (!validId(id)) { setProduct(""); setLoading(false); return; }
       const local = LOCAL_PRODUCTS.find((x) => x.id === id);
       if (local) { setProduct(local); setLoading(false); return; }
       const productTemp = await getDoc(doc(fireDB, "products", id));

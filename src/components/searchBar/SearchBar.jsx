@@ -30,7 +30,7 @@ const SearchBar = () => {
                     type="text"
                     placeholder='Search products'
                     value={search}
-                    onChange={(e) => setSearch(e.target.value)}
+                    maxLength={80} onChange={(e) => setSearch(e.target.value.slice(0, 80))}
                     onKeyDown={(e) => { if (e.key === 'Enter' && filterSearchData[0]) { navigate(`/productinfo/${filterSearchData[0].id}`); setSearch(''); } if (e.key === 'Escape') setSearch(''); }}
                     className='w-full max-w-full bg-white placeholder-gray-500 rounded-lg px-3 py-2 outline-none text-ink'
                 />

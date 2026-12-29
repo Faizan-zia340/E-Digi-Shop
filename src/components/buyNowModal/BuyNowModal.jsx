@@ -1,24 +1,30 @@
 import { Button, Dialog, DialogBody } from "@material-tailwind/react";
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { botCheck } from "../../utils/security";
 import toast from "react-hot-toast";
 
 import { formatPrice } from "../../utils/productDisplay";
 
 const PAYMENT_METHODS = ["Cash on Delivery", "JazzCash", "Easypaisa"];
 
-const BuyNowModal = ({ addressInfo, setAddressInfo, buyNowFunction, total = 0 }) => {
+const BuyNowModal = ({ addressInfo, setAddressInfo, buyNowFunction, total = 0, placing = false }) => {
   const [open, setOpen] = useState(false);
+  const [website, setWebsite] = useState("");
+  const openedAt = useRef(0);
 
-  const handleOpen = () => setOpen(!open);
+  const handleOpen = () => { if (!open) openedAt.current = Date.now(); setOpen(!open); };
 
-  const handleBuy = () => {
+  const handleBuy = async () => {
+    if (placing) return;
+    const botMessage = botCheck(openedAt.current, website);
+    if (botMessage) return toast.error(botMessage);
     const { name, address, pincode, mobileNumber, paymentMethod } = addressInfo;
     if (!name || !address || !pincode || !mobileNumber || !paymentMethod) {
       toast.error("Please fill all the fields");
       return;
     }
+    await buyNowFunction();
     handleOpen();
-    buyNowFunction();
   };
 
   return (
@@ -41,9 +47,10 @@ const BuyNowModal = ({ addressInfo, setAddressInfo, buyNowFunction, total = 0 })
 
           {/* Inputs */}
           <div className="space-y-3">
+            <input aria-hidden="true" tabIndex={-1} autoComplete="off" className="hidden" value={website} onChange={(e) => setWebsite(e.target.value)} />
             <input
               type="text"
-              name="name"
+              name="name" maxLength={80}
               value={addressInfo.name}
               onChange={(e) =>
                 setAddressInfo({ ...addressInfo, name: e.target.value })
@@ -54,7 +61,7 @@ const BuyNowModal = ({ addressInfo, setAddressInfo, buyNowFunction, total = 0 })
 
             <input
               type="text"
-              name="address"
+              name="address" maxLength={300}
               value={addressInfo.address}
               onChange={(e) =>
                 setAddressInfo({ ...addressInfo, address: e.target.value })
@@ -65,7 +72,7 @@ const BuyNowModal = ({ addressInfo, setAddressInfo, buyNowFunction, total = 0 })
 
             <input
               type="number"
-              name="pincode"
+              name="pincode" maxLength={5}
               value={addressInfo.pincode}
               onChange={(e) =>
                 setAddressInfo({ ...addressInfo, pincode: e.target.value })
@@ -76,7 +83,7 @@ const BuyNowModal = ({ addressInfo, setAddressInfo, buyNowFunction, total = 0 })
 
             <input
               type="text"
-              name="mobileNumber"
+              name="mobileNumber" maxLength={11}
               value={addressInfo.mobileNumber}
               onChange={(e) =>
                 setAddressInfo({ ...addressInfo, mobileNumber: e.target.value })
@@ -112,10 +119,10 @@ const BuyNowModal = ({ addressInfo, setAddressInfo, buyNowFunction, total = 0 })
           <div className="mt-5">
             <Button
               type="button"
-              onClick={handleBuy}
+              disabled={placing} onClick={handleBuy}
               className="w-full px-4 py-3 text-ink bg-accent rounded-lg hover:opacity-90 transition-all duration-300"
             >
-              Place order
+              {placing ? "Placing order..." : "Place order"}
             </Button>
           </div>
         </DialogBody>

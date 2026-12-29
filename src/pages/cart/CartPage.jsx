@@ -12,7 +12,9 @@ import {
 import toast from "react-hot-toast";
 import { useEffect, useState } from "react";
 import { Timestamp, addDoc, collection } from "firebase/firestore";
-import { fireDB } from "../../firebase/FirebaseConfig";
+import { auth, fireDB } from "../../firebase/FirebaseConfig";
+import { fetchProfile } from "../../protectedRoute/AuthGuard";
+import { cleanText, rateLimit, rateMessage, validId } from "../../utils/security";
 import BuyNowModal from "../../components/buyNowModal/BuyNowModal";
 import { Navigate, useNavigate } from "react-router";
 import { motion } from "framer-motion";
@@ -40,6 +42,7 @@ const CartPage = () => {
 
   const user = getStoredUser();
 
+  const [placing, setPlacing] = useState(false);
   const [addressInfo, setAddressInfo] = useState({
     name: "",
     address: "",
@@ -55,20 +58,25 @@ const CartPage = () => {
   });
 
   const buyNowFunction = async () => {
-    if (
-      !addressInfo.name ||
-      !addressInfo.address ||
-      !addressInfo.pincode ||
-      !addressInfo.mobileNumber
-    ) {
-      return toast.error("All fields are required");
-    }
+    if (placing) return;
+    if (!addressInfo.name || !addressInfo.address || !addressInfo.pincode || !addressInfo.mobileNumber) return toast.error("All fields are required");
+    if (!cartItems.length || cartItems.length > 20 || cartItems.some((i) => !validId(i.id) || i.quantity < 1 || i.quantity > 5)) return toast.error("Cart limit is 20 products and 5 of each product.");
+    if (!/^\d{5}$/.test(String(addressInfo.pincode).trim()) || !/^03\d{9}$/.test(String(addressInfo.mobileNumber).replace(/\s/g, ""))) return toast.error("Enter a valid pincode and mobile number.");
+    const wait = rateLimit("order", 5, 60 * 60 * 1000);
+    if (wait) return toast.error(rateMessage(wait));
+    const current = auth.currentUser;
+    if (!current) return toast.error("Please login again before placing an order.");
+    await current.reload();
+    const profile = await fetchProfile(current.uid);
+    if (profile?.emailVerificationRequired && !current.emailVerified) return toast.error("Verify your email before placing an order.");
+    setPlacing(true);
 
+    const safeAddress = { ...addressInfo, name: cleanText(addressInfo.name, 80), address: cleanText(addressInfo.address, 300), pincode: String(addressInfo.pincode).trim(), mobileNumber: String(addressInfo.mobileNumber).replace(/\s/g, "") };
     const orderInfo = {
-      cartItems,
-      addressInfo,
-      email: user.email,
-      userid: user.uid,
+      cartItems: cartItems.map((i) => ({ id: i.id, title: cleanText(i.title, 120), category: cleanText(i.category, 40), price: Number(i.price) || 0, quantity: Math.min(5, Math.max(1, i.quantity || 1)) })),
+      addressInfo: safeAddress,
+      email: current.email,
+      userid: current.uid,
       status: "confirmed",
       time: Timestamp.now(),
       date: new Date().toLocaleString("en-US", {
@@ -91,11 +99,11 @@ const CartPage = () => {
       dispatch(clearCart());
       localStorage.setItem("cart", "[]");
       toast.success("Order placed successfully");
-      navigate(user?.role === "admin" ? "/admin-dashboard" : "/user-dashboard");
+      navigate(profile?.role === "admin" ? "/admin-dashboard" : "/user-dashboard");
     } catch (error) {
       console.log(error);
       toast.error("Something went wrong");
-    }
+    } finally { setPlacing(false); }
   };
 
   return (
@@ -159,7 +167,7 @@ const CartPage = () => {
       readOnly
     />
     <button
-      onClick={() => handleIncrement(id)}
+      disabled={quantity >= 5} onClick={() => handleIncrement(id)}
       className="w-8 h-8 sm:w-7 sm:h-7 rounded-full bg-accent hover:bg-[#D19400] text-gray-700 font-bold"
     >
       +
@@ -212,7 +220,7 @@ const CartPage = () => {
                   <BuyNowModal
                     addressInfo={addressInfo}
                     setAddressInfo={setAddressInfo}
-                    buyNowFunction={buyNowFunction}
+                    buyNowFunction={buyNowFunction} placing={placing}
                     total={cartTotal}
                   />
                 ) : (

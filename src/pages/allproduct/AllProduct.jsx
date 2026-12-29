@@ -1,4 +1,5 @@
 import { formatPrice, displayTitle, productImage } from "../../utils/productDisplay";
+import { validId } from "../../utils/security";
 import { safeParse } from "../../utils/session";
 import { useNavigate } from "react-router";
 import Layout from "../../components/layout/Layout";
@@ -72,7 +73,7 @@ const AllProduct = () => {
 
   // Toggle wishlist
   const toggleWishlist = async (item) => {
-    const pid = item.id.toString();
+    const pid = String(item.id); if (!validId(pid)) return;
 
     if (!user) {
       if (wishlist.includes(pid)) {

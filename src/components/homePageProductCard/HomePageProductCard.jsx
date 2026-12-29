@@ -1,4 +1,5 @@
 import { formatPrice, displayTitle, productImage } from "../../utils/productDisplay";
+import { validId } from "../../utils/security";
 import { safeParse } from "../../utils/session";
 import { useContext, useEffect, useState } from "react";
 import { useNavigate } from "react-router";
@@ -38,7 +39,7 @@ const HomePageProductCard = () => {
 
   //  Toggle Wishlist
   const toggleWishlist = async (id) => {
-    const pid = id.toString();
+    const pid = String(id); if (!validId(pid)) return;
 
     if (!user) {
       // Guest user (localStorage)

@@ -7,6 +7,7 @@ import { auth, fireDB } from '../firebase/FirebaseConfig';
 import { fetchProfile } from '../protectedRoute/AuthGuard';
 import toast from 'react-hot-toast';
 import { LOCAL_PRODUCTS, normalizeProduct, dedupeProducts } from '../utils/productDisplay';
+import { validId } from '../utils/security';
 
 function MyState({ children }) {
     // Loading State 
@@ -84,6 +85,7 @@ function MyState({ children }) {
     const deleteProduct = async (id) => {
         setLoading(true)
         try {
+            if (!validId(id)) throw new Error('Invalid order');
             await deleteDoc(doc(fireDB, 'order', id))
             toast.success('Order Deleted successfully')
             getAllOrderFunction();

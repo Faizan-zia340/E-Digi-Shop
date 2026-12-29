@@ -1,4 +1,5 @@
 import { formatPrice, displayTitle, productImage } from "../../utils/productDisplay";
+import { validId } from "../../utils/security";
 import { safeParse } from "../../utils/session";
 import { useEffect, useState, useContext } from "react";
 import Layout from "../../components/layout/Layout";
@@ -63,7 +64,7 @@ const MyWishlist = () => {
 
   // Remove item from wishlist
   const removeFromWishlist = async (id) => {
-    const pid = id.toString();
+    const pid = String(id); if (!validId(pid)) return;
     if (!user) {
       const updated = wishlist.filter((wid) => wid !== pid);
       setWishlist(updated);

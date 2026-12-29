@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { MessageCircle, Send, X } from "lucide-react";
+import { rateLimit, rateMessage } from "../../utils/security";
 
 const ANSWERS = [
   [/deliver|shipping|order.*arrive/i, "Delivery is confirmed after your order is placed. Add items to the cart, check out, and keep your mobile number reachable for the delivery call."],
@@ -24,9 +25,11 @@ const Chatbot = () => {
     if (open) endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
   }, [messages, open]);
   const send = (text) => {
-    const value = text.trim();
+    const value = text.trim().slice(0, 300);
     if (!value) return;
-    setMessages((m) => [...m, { from: "you", text: value }, { from: "bot", text: reply(value) }]);
+    const wait = rateLimit("chatbot", 20, 5 * 60 * 1000);
+    if (wait) { setMessages((m) => [...m.slice(-39), { from: "bot", text: rateMessage(wait) }]); return; }
+    setMessages((m) => [...m.slice(-39), { from: "you", text: value }, { from: "bot", text: reply(value) }]);
     setInput("");
   };
   return (
@@ -50,7 +53,7 @@ const Chatbot = () => {
           </div>
           <form className="flex gap-2 border-t p-3" onSubmit={(e) => { e.preventDefault(); send(input); }}>
             <label className="sr-only" htmlFor="chat-input">Type your question</label>
-            <input id="chat-input" value={input} onChange={(e) => setInput(e.target.value)} placeholder="Type your question"
+            <input id="chat-input" value={input} maxLength={300} onChange={(e) => setInput(e.target.value.slice(0, 300))} placeholder="Type your question"
               className="min-w-0 flex-1 rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-accent" />
             <button type="submit" aria-label="Send message" className="rounded-lg bg-accent px-3 text-ink hover:bg-[#D19400]"><Send size={18} /></button>
           </form>

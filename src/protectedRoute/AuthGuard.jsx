@@ -3,8 +3,10 @@ import { Navigate } from "react-router-dom";
 import { onAuthStateChanged } from "firebase/auth";
 import { collection, doc, getDoc, getDocs, query, where } from "firebase/firestore";
 import { auth, fireDB } from "../firebase/FirebaseConfig";
+import { validId } from "../utils/security";
 
 export async function fetchProfile(uid) {
+  if (!validId(uid)) return null;
   const direct = await getDoc(doc(fireDB, "user", uid));
   if (direct.exists()) return direct.data();
   const legacy = await getDocs(query(collection(fireDB, "user"), where("uid", "==", uid)));

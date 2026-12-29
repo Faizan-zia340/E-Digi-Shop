@@ -1,10 +1,11 @@
 
 import Layout from "../../components/layout/Layout";
-import { useContext, useState } from "react";
+import { useContext, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import myContext from "../../context/myContext";
 import toast from "react-hot-toast";
-import { signInWithEmailAndPassword, sendPasswordResetEmail } from "firebase/auth";
+import { signInWithEmailAndPassword, sendPasswordResetEmail, sendEmailVerification } from "firebase/auth";
+import { botCheck, rateLimit, rateMessage, validEmail } from "../../utils/security";
 import { auth } from "../../firebase/FirebaseConfig";
 import Loader from "../../components/loader/Loader";
 import { fetchProfile } from "../../protectedRoute/AuthGuard";
@@ -16,43 +17,57 @@ const Login = () => {
   const [userLogin, setUserLogin] = useState({ email: "", password: "" });
   const [resetEmail, setResetEmail] = useState("");
   const [showReset, setShowReset] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [website, setWebsite] = useState("");
+  const startedAt = useRef(Date.now());
 
   const userLoginFunction = async () => {
-    if (!userLogin.email || !userLogin.password) {
-      toast.error("All fields are required");
-      return;
-    }
+    const botMessage = botCheck(startedAt.current, website);
+    if (botMessage) return toast.error(botMessage);
+    if (!userLogin.email || !userLogin.password) return toast.error("All fields are required");
+    if (!validEmail(userLogin.email)) return toast.error("Enter a valid email address");
+    const wait = rateLimit("login", 8, 15 * 60 * 1000);
+    if (wait) return toast.error(rateMessage(wait));
+    if (submitting) return;
 
-    setLoading(true);
+    setSubmitting(true); setLoading(true);
     try {
-      const users = await signInWithEmailAndPassword(auth, userLogin.email, userLogin.password);
+      const users = await signInWithEmailAndPassword(auth, userLogin.email.trim().toLowerCase(), userLogin.password);
       const user = await fetchProfile(users.user.uid);
       if (!user) throw new Error("Profile not found");
+      if (user.emailVerificationRequired && !users.user.emailVerified) {
+        const verifyWait = rateLimit("verify-email", 3, 60 * 60 * 1000);
+        if (!verifyWait) await sendEmailVerification(users.user);
+        toast.error("Verify your email first. We sent a verification link to your inbox.");
+      }
       localStorage.setItem("users", JSON.stringify(user));
       setUserLogin({ email: "", password: "" });
       toast.success("Login successful");
-      setLoading(false);
+      setLoading(false); setSubmitting(false);
       user.role === "admin" ? navigate("/admin-dashboard") : navigate("/user-dashboard");
     } catch (error) {
       console.error(error);
       toast.error("Login Failed");
-      setLoading(false);
+      setLoading(false); setSubmitting(false);
     }
   };
 
   const handleForgotPassword = async () => {
-    if (!resetEmail) {
-      toast.error("Enter your email address first");
-      return;
-    }
+    const botMessage = botCheck(startedAt.current, website);
+    if (botMessage) return toast.error(botMessage);
+    if (!validEmail(resetEmail)) return toast.error("Enter a valid email address");
+    const wait = rateLimit("forgot-password", 3, 60 * 60 * 1000);
+    if (wait) return toast.error(rateMessage(wait));
+    if (submitting) return;
+    setSubmitting(true);
     try {
-      await sendPasswordResetEmail(auth, resetEmail.trim());
+      await sendPasswordResetEmail(auth, resetEmail.trim().toLowerCase());
       toast.success("Password reset email sent. Check your inbox.");
       setResetEmail("");
-      setShowReset(false);
+      setShowReset(false); setSubmitting(false);
     } catch (error) {
       console.error(error);
-      toast.error("Could not send the reset email. Check the email address and try again.");
+      toast.error("Could not send the reset email. Check the email address and try again."); setSubmitting(false);
     }
   };
 
@@ -66,6 +81,7 @@ const Login = () => {
 
         {!showReset ? (
           <>
+            <input aria-hidden="true" tabIndex={-1} autoComplete="off" className="hidden" value={website} onChange={(e) => setWebsite(e.target.value)} />
             <input
               type="email"
               placeholder="Email Address"
@@ -81,11 +97,11 @@ const Login = () => {
               className="w-full mb-6 px-4 py-2 rounded-xl border border-gray-200 bg-white/50 outline-none text-ink placeholder-gray-400"
             />
 
-            <button
+            <button disabled={submitting} type="button"
               onClick={userLoginFunction}
               className="w-full mb-4 py-3 bg-accent hover:bg-[#D19400] text-ink rounded-xl font-bold transition-all"
             >
-              Login
+              {submitting ? "Please wait..." : "Login"}
             </button>
 
             <div className="text-center mb-4">
@@ -113,11 +129,11 @@ const Login = () => {
               onChange={(e) => setResetEmail(e.target.value)}
               className="w-full mb-4 px-4 py-2 rounded-xl border border-gray-200 bg-white/50 outline-none text-ink placeholder-gray-400"
             />
-            <button
+            <button disabled={submitting} type="button"
               onClick={handleForgotPassword}
               className="w-full mb-4 py-3 bg-accent hover:bg-[#D19400] text-ink rounded-xl font-bold transition-all"
             >
-              Send Reset Email
+              {submitting ? "Sending..." : "Send Reset Email"}
             </button>
             <div className="text-center">
               <button

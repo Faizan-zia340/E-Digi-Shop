@@ -1,11 +1,12 @@
 
 import Layout from "../../components/layout/Layout";
-import { useContext, useState } from "react";
+import { useContext, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import myContext from "../../context/myContext";
 import toast from "react-hot-toast";
 import { auth, fireDB } from "../../firebase/FirebaseConfig";
-import { createUserWithEmailAndPassword } from "firebase/auth";
+import { createUserWithEmailAndPassword, sendEmailVerification } from "firebase/auth";
+import { cleanText, botCheck, disposableEmail, rateLimit, rateMessage, validEmail } from "../../utils/security";
 import { Timestamp, doc, setDoc } from "firebase/firestore";
 import Loader from "../../components/loader/Loader";
 
@@ -13,6 +14,9 @@ const Signup = () => {
   const { loading, setLoading } = useContext(myContext);
   const navigate = useNavigate();
 
+  const [submitting, setSubmitting] = useState(false);
+  const [website, setWebsite] = useState("");
+  const startedAt = useRef(Date.now());
   const [userSignup, setUserSignup] = useState({
     name: "",
     email: "",
@@ -21,37 +25,48 @@ const Signup = () => {
   });
 
   const userSignupFunction = async () => {
+    const botMessage = botCheck(startedAt.current, website);
+    if (botMessage) return toast.error(botMessage);
     if (!userSignup.name.trim() || !userSignup.email.trim() || !userSignup.password) {
       toast.error("All fields are required");
       return;
     }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(userSignup.email.trim())) {
+    if (!validEmail(userSignup.email)) {
       toast.error("Enter a valid email address");
       return;
     }
+    if (disposableEmail(userSignup.email)) {
+      toast.error("Please use a permanent email address. Temporary email is not accepted.");
+      return;
+    }
+    const wait = rateLimit("signup", 3, 60 * 60 * 1000);
+    if (wait) return toast.error(rateMessage(wait));
+    if (submitting) return;
     if (userSignup.password.length < 8) {
       toast.error("Password must be at least 8 characters");
       return;
     }
-    setLoading(true);
+    setSubmitting(true); setLoading(true);
     try {
       const users = await createUserWithEmailAndPassword(auth, userSignup.email.trim(), userSignup.password);
       const user = {
-        name: userSignup.name,
+        name: cleanText(userSignup.name, 80),
         email: users.user.email,
         uid: users.user.uid,
         role: "user",
+        emailVerificationRequired: true,
         time: Timestamp.now(),
         date: new Date().toLocaleString("en-US", { month: "short", day: "2-digit", year: "numeric" }),
       };
       await setDoc(doc(fireDB, "user", users.user.uid), user);
+      await sendEmailVerification(users.user);
       setUserSignup({ name: "", email: "", password: "" });
-      toast.success("Signup Successfully");
-      setLoading(false);
+      toast.success("Account created. Verify your email before placing an order.");
+      setLoading(false); setSubmitting(false);
       navigate("/login");
     } catch (error) {
       console.error(error);
-      setLoading(false);
+      setLoading(false); setSubmitting(false);
       toast.error("Signup Failed");
     }
   };
@@ -62,6 +77,7 @@ const Signup = () => {
       <div className="w-full max-w-md p-8 bg-white border border-gray-200 rounded-2xl shadow-xl">
         <h2 className="text-center text-3xl font-bold text-ink mb-8">Signup</h2>
 
+        <input aria-hidden="true" tabIndex={-1} autoComplete="off" className="hidden" value={website} onChange={(e) => setWebsite(e.target.value)} />
         <input
           type="text"
           placeholder="Full Name"
@@ -84,11 +100,11 @@ const Signup = () => {
           className="w-full mb-6 px-4 py-2 rounded-xl border border-gray-200 bg-white/50 outline-none text-ink placeholder-gray-400"
         />
 
-        <button
+        <button disabled={submitting} type="button"
           onClick={userSignupFunction}
           className="w-full mb-4 py-3 bg-accent hover:bg-[#D19400] text-ink rounded-xl font-bold transition-all"
         >
-          Signup
+          {submitting ? "Creating account..." : "Signup"}
         </button>
 
         <div className="text-center text-gray-800">
