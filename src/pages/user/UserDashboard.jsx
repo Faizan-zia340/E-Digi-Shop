@@ -17,16 +17,16 @@ const UserDashboard = () => {
     navigate("/login");
   };
 
-  // ✅ Filter orders for current user
+  //  Filter orders for current user
   const myOrders = getAllOrder.filter((o) => o.userid === user?.uid);
 
   return (
     <Layout>
-      <div className="min-h-screen bg-gradient-to-br from-violet-100 via-white to-pink-50 py-10 px-4 lg:px-10 flex flex-col md:flex-row gap-6">
+      <div className="min-h-screen bg-[#FAF8F3] py-10 px-4 lg:px-10 flex flex-col md:flex-row gap-6">
         
         {/* ===== Sidebar ===== */}
-        <aside className="w-full md:w-1/4 bg-white/80 backdrop-blur-md rounded-2xl shadow-lg border border-violet-100 p-5">
-          <h2 className="text-xl font-extrabold text-violet-700 text-center mb-6">
+        <aside className="w-full md:w-1/4 bg-white rounded-2xl shadow-lg border border-gray-200 p-5">
+          <h2 className="text-xl font-extrabold text-ink text-center mb-6">
             My Dashboard
           </h2>
           <ul className="space-y-3 font-medium text-gray-700">
@@ -34,8 +34,8 @@ const UserDashboard = () => {
               onClick={() => setActiveTab("overview")}
               className={`flex items-center gap-3 cursor-pointer p-2 rounded-lg ${
                 activeTab === "overview"
-                  ? "bg-violet-600 text-white"
-                  : "hover:bg-violet-100"
+                  ? "bg-accent text-ink"
+                  : "hover:bg-[#EEF1F3]"
               }`}
             >
               <LayoutDashboard size={18} /> Overview
@@ -45,8 +45,8 @@ const UserDashboard = () => {
               onClick={() => setActiveTab("orders")}
               className={`flex items-center gap-3 cursor-pointer p-2 rounded-lg ${
                 activeTab === "orders"
-                  ? "bg-violet-600 text-white"
-                  : "hover:bg-violet-100"
+                  ? "bg-accent text-ink"
+                  : "hover:bg-[#EEF1F3]"
               }`}
             >
               <Package size={18} /> My Orders
@@ -57,8 +57,8 @@ const UserDashboard = () => {
               onClick={() => setActiveTab("profile")}
               className={`flex items-center gap-3 cursor-pointer p-2 rounded-lg ${
                 activeTab === "profile"
-                  ? "bg-violet-600 text-white"
-                  : "hover:bg-violet-100"
+                  ? "bg-accent text-ink"
+                  : "hover:bg-[#EEF1F3]"
               }`}
             >
               <User size={18} /> Profile Info
@@ -74,12 +74,12 @@ const UserDashboard = () => {
         </aside>
 
         {/* ===== Main Content ===== */}
-        <main className="flex-1 bg-white/80 backdrop-blur-md rounded-2xl shadow-lg border border-violet-100 p-6">
+        <main className="flex-1 bg-white rounded-2xl shadow-lg border border-gray-200 p-6">
           {/* Overview */}
 {activeTab === "overview" && (
   <div>
-    <h1 className="text-2xl font-bold text-violet-700 mb-4">
-      Welcome, {user?.name}! 👋
+    <h1 className="text-2xl font-bold text-ink mb-4">
+      Welcome, {user?.name}! 
     </h1>
     <p className="text-gray-600">
       Here's a quick overview of your recent activity in E-Digi Shop.
@@ -87,13 +87,13 @@ const UserDashboard = () => {
 
     <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 mt-6">
       {/* Total Orders */}
-      <div className="p-5 bg-gradient-to-r from-violet-500 to-purple-600 text-white rounded-xl shadow-md text-center">
+      <div className="p-5 bg-accent text-ink rounded-xl shadow-md text-center">
         <h2 className="text-3xl font-extrabold">{myOrders.length}</h2>
         <p className="text-sm mt-1">Total Orders</p>
       </div>
 
       {/* Total Spent */}
-      <div className="p-5 bg-gradient-to-r from-indigo-500 to-violet-500 text-white rounded-xl shadow-md text-center">
+      <div className="p-5 bg-accent text-ink rounded-xl shadow-md text-center">
         <h2 className="text-3xl font-extrabold">
           Rs:&nbsp;
           {myOrders.reduce(
@@ -106,7 +106,7 @@ const UserDashboard = () => {
       </div>
 
       {/* Account Status */}
-      <div className="p-5 bg-gradient-to-r from-teal-500 to-emerald-400 text-white rounded-xl shadow-md text-center">
+      <div className="p-5 bg-accent text-ink rounded-xl shadow-md text-center">
         <h2 className="text-3xl font-extrabold">Active</h2>
         <p className="text-sm mt-1">Account Status</p>
       </div>
@@ -122,17 +122,17 @@ const UserDashboard = () => {
   <div className="space-y-6">
     {/* Header */}
     <div className="flex items-center justify-between mb-4">
-      <h2 className="text-3xl font-bold text-violet-700">My Orders </h2>
+      <h2 className="text-3xl font-bold text-ink">My Orders </h2>
       <button
         onClick={() => setActiveTab("overview")}
-        className="text-violet-600 hover:text-violet-800 font-medium flex items-center gap-1 transition-all"
+        className="text-[#8A5F00] hover:text-ink font-medium flex items-center gap-1 transition-all"
       >
         ← Back
       </button>
     </div>
 
     {/* Orders List */}
-    <div className="bg-gradient-to-br from-violet-100 via-white to-pink-50 rounded-2xl p-6 border border-violet-100 shadow-sm">
+    <div className="bg-[#FAF8F3] rounded-2xl p-6 border border-gray-200 shadow-sm">
       {myOrders.length === 0 ? (
         <p className="text-gray-500 text-center">You haven’t placed any orders yet.</p>
       ) : (
@@ -140,10 +140,10 @@ const UserDashboard = () => {
           {myOrders.map((order, idx) => (
             <div
               key={idx}
-              className="p-4 bg-white rounded-xl border border-violet-100 shadow-sm hover:shadow-md transition-all"
+              className="p-4 bg-white rounded-xl border border-gray-200 shadow-sm hover:shadow-md transition-all"
             >
               <p className="font-semibold text-gray-800">
-                Order ID: <span className="text-violet-700">#{order.id}</span>
+                Order ID: <span className="text-ink">#{order.id}</span>
               </p>
               <p className="text-gray-600 text-sm mt-1">
                 Date: {order.date} — Status:{" "}
@@ -154,7 +154,7 @@ const UserDashboard = () => {
                   Total Items:{" "}
                   <span className="font-semibold">{order.cartItems.length}</span>
                 </p>
-                <p className="text-violet-700 font-bold">
+                <p className="text-ink font-bold">
                   Rs : {" "}
                   {order.cartItems.reduce(
                     (sum, i) => sum + i.price * i.quantity,
@@ -176,25 +176,25 @@ const UserDashboard = () => {
   <div className="space-y-6">
     {/* Header */}
     <div className="flex items-center justify-between mb-4">
-      <h2 className="text-3xl font-bold text-violet-700">
+      <h2 className="text-3xl font-bold text-ink">
         Profile Information 
       </h2>
       <button
         onClick={() => setActiveTab("overview")}
-        className="text-violet-600 hover:text-violet-800 font-medium flex items-center gap-1 transition-all"
+        className="text-[#8A5F00] hover:text-ink font-medium flex items-center gap-1 transition-all"
       >
         ← Back
       </button>
     </div>
 
     {/* Profile Card */}
-    <div className="bg-gradient-to-br from-violet-100 via-white to-pink-50 rounded-2xl p-6 border border-violet-100 shadow-sm max-w-md mx-auto">
+    <div className="bg-[#FAF8F3] rounded-2xl p-6 border border-gray-200 shadow-sm max-w-md mx-auto">
       {/* Avatar */}
       <div className="flex flex-col items-center mb-5">
         <img
           src="https://cdn-icons-png.flaticon.com/128/2202/2202112.png"
           alt="User Avatar"
-          className="w-24 h-24 rounded-full border-4 border-violet-200 shadow-md"
+          className="w-24 h-24 rounded-full border-4 border-gray-200 shadow-md"
         />
         <h3 className="mt-3 text-xl font-bold text-gray-800">{user?.name}</h3>
         <p className="text-sm text-gray-500">{user?.email}</p>
@@ -203,15 +203,15 @@ const UserDashboard = () => {
       {/* Info Section */}
       <div className="space-y-3 text-gray-700">
         <p className="flex justify-between">
-          <span className="font-semibold text-violet-700">Role:</span>
+          <span className="font-semibold text-ink">Role:</span>
           <span>{user?.role || "User"}</span>
         </p>
         <p className="flex justify-between">
-          <span className="font-semibold text-violet-700">Joined:</span>
+          <span className="font-semibold text-ink">Joined:</span>
           <span>{user?.date || "N/A"}</span>
         </p>
         <p className="flex justify-between">
-          <span className="font-semibold text-violet-700">Status:</span>
+          <span className="font-semibold text-ink">Status:</span>
           <span className="text-green-600 font-semibold">Active</span>
         </p>
       </div>

@@ -1,3 +1,4 @@
+import { formatPrice, displayTitle, productImage } from "../../utils/productDisplay";
 import { useEffect, useState, useContext } from "react";
 import Layout from "../../components/layout/Layout";
 import { useNavigate } from "react-router";
@@ -66,14 +67,14 @@ const MyWishlist = () => {
       const updated = wishlist.filter((wid) => wid !== pid);
       setWishlist(updated);
       localStorage.setItem("wishlist", JSON.stringify(updated));
-      toast("💔 Removed from wishlist");
+      toast(" Removed from wishlist");
       return;
     }
 
     try {
       const itemRef = doc(fireDB, "wishlists", user.uid, "items", pid);
       await deleteDoc(itemRef);
-      toast("💔 Removed from wishlist");
+      toast(" Removed from wishlist");
     } catch (error) {
       console.error("Error removing from wishlist:", error);
       toast.error("Error removing item");
@@ -83,7 +84,7 @@ const MyWishlist = () => {
   // Add to cart
   const addCart = (item) => {
     dispatch(addToCart(item));
-    toast.success("🛒 Added to cart");
+    toast.success(" Added to cart");
   };
 
   const wishlistedProducts = getAllProduct.filter((p) =>
@@ -92,14 +93,14 @@ const MyWishlist = () => {
 
   return (
     <Layout>
-      <div className="min-h-screen bg-gradient-to-br from-violet-100 via-white to-pink-50 py-14">
+      <div className="min-h-screen bg-[#FAF8F3] py-14">
         <motion.h1
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="text-center text-4xl font-extrabold text-violet-800 mb-12"
+          className="text-center text-4xl font-extrabold text-ink mb-12"
         >
-          My Wishlist ❤️
+          My Wishlist 
         </motion.h1>
 
         {wishlistedProducts.length === 0 ? (
@@ -125,7 +126,7 @@ const MyWishlist = () => {
                   key={i}
                   whileHover={{ scale: 1.03 }}
                   transition={{ duration: 0.3 }}
-                  className="relative bg-white/80 backdrop-blur-md rounded-2xl shadow-md hover:shadow-xl border border-violet-100 overflow-hidden"
+                  className="relative bg-white rounded-2xl shadow-md hover:shadow-xl border border-gray-200 overflow-hidden"
                 >
                   {/* Heart remove */}
                   <motion.div
@@ -139,21 +140,21 @@ const MyWishlist = () => {
                   {/* Product image */}
                   <div className="relative group">
                     <img
-                      src={productImageUrl}
-                      alt={title}
+                      src={productImage(item)} loading="lazy"
+                      alt={displayTitle(title)}
                       onClick={() => navigate(`/productinfo/${id}`)}
                       className="w-full h-64 object-cover rounded-2xl transition-transform duration-700 group-hover:scale-110 cursor-pointer"
                     />
                     <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-all duration-500 flex justify-center items-center gap-3">
                       <button
                         onClick={() => addCart(item)}
-                        className="bg-violet-600 hover:bg-violet-700 text-white font-semibold py-2 px-6 rounded-full shadow-md transition-all"
+                        className="bg-accent hover:bg-[#D19400] text-ink font-semibold py-2 px-6 rounded-full shadow-md transition-all"
                       >
                         Add to Cart
                       </button>
                       <button
                         onClick={() => navigate(`/productinfo/${id}`)}
-                        className="bg-white text-violet-700 font-semibold py-2 px-6 rounded-full shadow-md hover:bg-violet-100 transition-all"
+                        className="bg-white text-ink font-semibold py-2 px-6 rounded-full shadow-md hover:bg-[#EEF1F3] transition-all"
                       >
                         View Details
                       </button>
@@ -162,14 +163,11 @@ const MyWishlist = () => {
 
                   {/* Info */}
                   <div className="p-5 text-center">
-                    <h2 className="text-xs text-violet-700 font-semibold mb-1 uppercase tracking-wide">
-                      E-Digi Shop
-                    </h2>
                     <h1 className="text-lg font-bold text-gray-800 truncate">
                       {title}
                     </h1>
-                    <p className="text-xl font-extrabold text-violet-600 mt-1">
-                      ₹ {price}
+                    <p className="text-xl font-extrabold text-[#8A5F00] mt-1">
+                      {formatPrice(price)}
                     </p>
                   </div>
                 </motion.div>

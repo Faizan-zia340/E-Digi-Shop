@@ -1,105 +1,19 @@
-import { motion } from "framer-motion";
-
-// Images import karo
-import starletImg from "../pictures/608e5cb4-6654-4673-8477-2e37b6637193.jpg";
-
-const Testimonial = () => {
-  return (
-    <div>
-      <section className="text-gray-600 body-font mb-10">
-        <div className="container px-5 py-10 mx-auto">
-          <h1 className="text-center text-3xl font-bold text-black">Testimonial</h1>
-          <h2 className="text-center text-2xl font-semibold mb-10">
-            What our <span className="text-violet-500">customers</span> are saying
-          </h2>
-
-          <div className="flex flex-wrap -m-4">
-            {/* Testimonial 1 */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              whileHover={{ scale: 1.05 }}
-              className="lg:w-1/3 lg:mb-0 mb-6 p-4"
-            >
-              <div className="h-full text-center rounded-2xl shadow-md p-6 bg-white border border-gray-100 hover:shadow-lg transition-all">
-                <img
-                  alt="testimonial"
-                  className="w-20 h-20 mb-8 object-cover object-center rounded-full inline-block border-4 border-violet-500 bg-gray-100 shadow-sm"
-                  src="https://cdn-icons-png.flaticon.com/128/2202/2202112.png"
-                />
-                <p className="leading-relaxed text-gray-600">
-                  Edison bulb retro cloud bread echo park, helvetica stumptown
-                  taiyaki taxidermy 90's cronut +1 kinfolk. Single-origin coffee
-                  ennui shaman taiyaki vape DIY tote bag drinking vinegar cronut
-                  adaptogen squid fanny pack vaporware.
-                </p>
-                <span className="inline-block h-1 w-10 rounded bg-violet-500 mt-6 mb-4" />
-                <h2 className="text-gray-900 font-medium title-font tracking-wider text-sm uppercase">
-                  Kamal Nayan Upadhyay
-                </h2>
-                <p className="text-gray-500">Senior Product Designer</p>
-              </div>
-            </motion.div>
-
-            {/* Testimonial 2 */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              whileHover={{ scale: 1.05 }}
-              className="lg:w-1/3 lg:mb-0 mb-6 p-4"
-            >
-              <div className="h-full text-center rounded-2xl shadow-md p-6 bg-white border border-gray-100 hover:shadow-lg transition-all">
-                <img
-                  alt="testimonial"
-                  className="w-20 h-20 mb-8 object-cover object-center rounded-full inline-block border-4 border-violet-500 bg-gray-100 shadow-sm"
-                  src="https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcRnJbf6AKUkKb4rskncNv4pgcaL-J1xjUm8_yEDdkblD6BIYWbi"
-                />
-                <p className="leading-relaxed text-gray-600">
-                  Loved the quality and service! The shopping experience was
-                  smooth and fast. I highly recommend this store to everyone
-                  looking for reliable online products.
-                </p>
-                <span className="inline-block h-1 w-10 rounded bg-violet-500 mt-6 mb-4" />
-                <h2 className="text-gray-900 font-medium title-font tracking-wider text-sm uppercase">
-                  S Mishra
-                </h2>
-                <p className="text-gray-500">UI Developer</p>
-              </div>
-            </motion.div>
-
-            {/* Testimonial 3 */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.4 }}
-              whileHover={{ scale: 1.05 }}
-              className="lg:w-1/3 lg:mb-0 mb-6 p-4"
-            >
-              <div className="h-full text-center rounded-2xl shadow-md p-6 bg-white border border-gray-100 hover:shadow-lg transition-all">
-                <img
-                  alt="testimonial"
-                  className="w-20 h-20 mb-8 object-cover object-center rounded-full inline-block border-4 border-violet-500 bg-gray-100 shadow-sm"
-                  src={starletImg} // ✅ Imported image
-                />
-                <p className="leading-relaxed text-gray-600">
-                  From checkout to delivery, everything was seamless. The
-                  products are exactly as described and customer support is
-                  amazing!
-                </p>
-                <span className="inline-block h-1 w-10 rounded bg-violet-500 mt-6 mb-4" />
-                <h2 className="text-gray-900 font-medium title-font tracking-wider text-sm uppercase">
-                  Starlet
-                </h2>
-                <p className="text-gray-500">CTO</p>
-              </div>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-    </div>
-  );
-};
-
+import { CreditCard, RotateCcw, Truck } from "lucide-react";
+const points = [
+  { Icon: Truck, title: "Delivery across Pakistan", text: "Orders are packed after confirmation and sent to the address you give at checkout." },
+  { Icon: CreditCard, title: "Pay your way", text: "Choose cash on delivery, JazzCash or Easypaisa when you place your order." },
+  { Icon: RotateCcw, title: "Easy returns", text: "If an item arrives damaged or different from its listing, contact us to arrange a return." },
+];
+const Testimonial = () => (
+  <section className="bg-paper py-12"><div className="container mx-auto px-5">
+    <h2 className="mb-8 text-center text-3xl font-bold text-ink">Shopping with E-Digi Shop</h2>
+    <div className="grid gap-5 md:grid-cols-3">
+      {points.map(({ Icon, title, text }) => (
+        <article key={title} className="rounded-2xl border border-gray-200 bg-white p-6">
+          <Icon className="mb-4 text-accent" size={30} aria-hidden="true" />
+          <h3 className="mb-2 font-semibold text-ink">{title}</h3>
+          <p className="leading-relaxed text-gray-600">{text}</p>
+        </article>))}
+    </div></div></section>
+);
 export default Testimonial;

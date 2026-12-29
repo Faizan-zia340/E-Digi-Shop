@@ -1,3 +1,4 @@
+import { formatPrice, displayTitle, productImage } from "../../utils/productDisplay";
 import { useNavigate, useParams } from "react-router";
 import Layout from "../../components/layout/Layout";
 import { useContext, useEffect, useState } from "react";
@@ -20,28 +21,28 @@ const CategoryPage = () => {
   const dispatch = useDispatch();
   const cartItems = useSelector((state) => state.cart);
 
-  // 🧩 Filter product by category
+  //  Filter product by category
   const filterProduct = getAllProduct.filter((obj) =>
     obj.category.includes(categoryname)
   );
 
-  // 🧡 Wishlist State
+  //  Wishlist State
   const [wishlist, setWishlist] = useState(
     JSON.parse(localStorage.getItem("wishlist")) || []
   );
 
-  // 🛒 Add / Remove from cart
+  //  Add / Remove from cart
   const addCart = (item) => {
     dispatch(addToCart(item));
-    toast.success("🛒 Added to cart");
+    toast.success(" Added to cart");
   };
 
   const deleteCart = (item) => {
     dispatch(deleteFromCart(item));
-    toast.error("🗑️ Removed from cart");
+    toast.error(" Removed from cart");
   };
 
-  // ❤️ Toggle Wishlist
+  //  Toggle Wishlist
   const toggleWishlist = async (id) => {
     const pid = id.toString();
 
@@ -55,8 +56,8 @@ const CategoryPage = () => {
       localStorage.setItem("wishlist", JSON.stringify(updated));
       toast(
         wishlist.includes(pid)
-          ? "💔 Removed from wishlist"
-          : "❤️ Added to wishlist"
+          ? " Removed from wishlist"
+          : " Added to wishlist"
       );
       return;
     }
@@ -66,11 +67,11 @@ const CategoryPage = () => {
     if (wishlist.includes(pid)) {
       await deleteDoc(itemRef);
       setWishlist(wishlist.filter((wid) => wid !== pid));
-      toast("💔 Removed from wishlist");
+      toast(" Removed from wishlist");
     } else {
       await setDoc(itemRef, { addedAt: Date.now() });
       setWishlist([...wishlist, pid]);
-      toast("❤️ Added to wishlist");
+      toast(" Added to wishlist");
     }
   };
 
@@ -81,8 +82,8 @@ const CategoryPage = () => {
 
   return (
     <Layout>
-      <div className="py-10 bg-gradient-to-br from-violet-100 via-white to-pink-50 min-h-screen">
-        {/* 🏷 Category Heading */}
+      <div className="py-10 bg-[#FAF8F3] min-h-screen">
+        {/*  Category Heading */}
         <h1 className="text-center text-3xl font-extrabold text-gray-800 mb-10 first-letter:uppercase">
           {categoryname} Products
         </h1>
@@ -107,7 +108,7 @@ const CategoryPage = () => {
                       transition={{ duration: 0.3 }}
                       className="bg-white rounded-2xl shadow-lg hover:shadow-2xl overflow-hidden relative"
                     >
-                      {/* ❤️ Wishlist Icon */}
+                      {/*  Wishlist Icon */}
                       <div className="absolute top-3 right-3 z-10">
                         <Heart
                           onClick={() => toggleWishlist(id)}
@@ -125,11 +126,11 @@ const CategoryPage = () => {
                         className="relative cursor-pointer"
                       >
                         <img
-                          src={productImageUrl}
-                          alt={title}
+                          src={productImage(item)} loading="lazy"
+                          alt={displayTitle(title)}
                           className="w-full h-60 object-cover"
                         />
-                        <span className="absolute top-3 left-3 bg-violet-500 text-white text-xs px-2 py-1 rounded-full shadow">
+                        <span className="absolute top-3 left-3 bg-accent text-ink text-xs px-2 py-1 rounded-full shadow">
                           {category}
                         </span>
                       </div>
@@ -140,8 +141,8 @@ const CategoryPage = () => {
                             ? title.substring(0, 25) + "..."
                             : title}
                         </h2>
-                        <p className="text-violet-600 font-bold text-lg mb-3">
-                          Rs: {price}
+                        <p className="text-[#8A5F00] font-bold text-lg mb-3">
+                          {formatPrice(price)}
                         </p>
 
                         {isInCart ? (
@@ -154,7 +155,7 @@ const CategoryPage = () => {
                         ) : (
                           <button
                             onClick={() => addCart(item)}
-                            className="w-full bg-violet-500 hover:bg-violet-600 text-white font-bold py-2 rounded-lg transition-all duration-200"
+                            className="w-full bg-accent hover:bg-[#D19400] text-ink font-bold py-2 rounded-lg transition-all duration-200"
                           >
                             Add to Cart
                           </button>

@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 
 const Footer = () => {
   return (
-    <footer className="bg-gradient-to-r from-violet-500 to-purple-600 text-white body-font shadow-inner transition-all duration-300">
+    <footer className="bg-ink text-ink body-font shadow-inner transition-all duration-300">
       <div className="container px-5 py-6 mx-auto flex flex-col sm:flex-row items-center justify-between">
         
         {/* Logo */}
@@ -11,14 +11,14 @@ const Footer = () => {
           to="/"
           className="flex items-center mb-4 sm:mb-0 hover:scale-105 transition-transform duration-300"
         >
-          <span className="text-2xl font-bold tracking-wide text-white drop-shadow-lg animate-pulse">
+          <span className="text-2xl font-bold tracking-wide text-white drop-shadow-lg ">
             E-Digi Shop
           </span>
         </Link>
 
         {/* Copyright */}
         <p className="text-sm text-gray-100 text-center sm:text-left">
-          © 2025 E-Digi Shop —
+          © 2026 E-Digi Shop —
           <Link
             to="/"
             className="text-gray-200 hover:text-white hover:underline transition-all duration-300 ml-1"
@@ -32,7 +32,7 @@ const Footer = () => {
           {/* Facebook */}
           <a
             href="#"
-            className="hover:text-violet-300 transform hover:scale-110 transition-all duration-300"
+            className="hover:text-[#8A5F00] transform hover:scale-110 transition-all duration-300"
           >
             <svg
               fill="currentColor"
@@ -49,7 +49,7 @@ const Footer = () => {
           {/* Twitter */}
           <a
             href="#"
-            className="hover:text-violet-300 transform hover:scale-110 transition-all duration-300"
+            className="hover:text-[#8A5F00] transform hover:scale-110 transition-all duration-300"
           >
             <svg
               fill="currentColor"
@@ -66,7 +66,7 @@ const Footer = () => {
           {/* Instagram */}
           <a
             href="#"
-            className="hover:text-violet-300 transform hover:scale-110 transition-all duration-300"
+            className="hover:text-[#8A5F00] transform hover:scale-110 transition-all duration-300"
           >
             <svg
               fill="none"
@@ -85,7 +85,7 @@ const Footer = () => {
           {/* LinkedIn */}
           <a
             href="#"
-            className="hover:text-violet-300 transform hover:scale-110 transition-all duration-300"
+            className="hover:text-[#8A5F00] transform hover:scale-110 transition-all duration-300"
           >
             <svg
               fill="currentColor"

@@ -60,11 +60,11 @@ const Login = () => {
   };
 
   return (
-    <div className="flex justify-center items-center min-h-screen bg-gradient-to-br from-violet-100 via-white to-violet-50">
+    <div className="flex justify-center items-center min-h-screen bg-[#FAF8F3]">
       {loading && <Loader />}
 
-      <div className="w-full max-w-md p-8 bg-white/70 backdrop-blur-md border border-violet-200 rounded-2xl shadow-xl">
-        <h2 className="text-center text-3xl font-bold text-violet-700 mb-8">Login</h2>
+      <div className="w-full max-w-md p-8 bg-white border border-gray-200 rounded-2xl shadow-xl">
+        <h2 className="text-center text-3xl font-bold text-ink mb-8">Login</h2>
 
         {!showReset ? (
           <>
@@ -73,26 +73,26 @@ const Login = () => {
               placeholder="Email Address"
               value={userLogin.email}
               onChange={(e) => setUserLogin({ ...userLogin, email: e.target.value })}
-              className="w-full mb-4 px-4 py-2 rounded-xl border border-violet-200 bg-white/50 outline-none text-violet-700 placeholder-violet-400"
+              className="w-full mb-4 px-4 py-2 rounded-xl border border-gray-200 bg-white/50 outline-none text-ink placeholder-gray-400"
             />
             <input
               type="password"
               placeholder="Password"
               value={userLogin.password}
               onChange={(e) => setUserLogin({ ...userLogin, password: e.target.value })}
-              className="w-full mb-6 px-4 py-2 rounded-xl border border-violet-200 bg-white/50 outline-none text-violet-700 placeholder-violet-400"
+              className="w-full mb-6 px-4 py-2 rounded-xl border border-gray-200 bg-white/50 outline-none text-ink placeholder-gray-400"
             />
 
             <button
               onClick={userLoginFunction}
-              className="w-full mb-4 py-3 bg-violet-600 hover:bg-violet-700 text-white rounded-xl font-bold transition-all"
+              className="w-full mb-4 py-3 bg-accent hover:bg-[#D19400] text-ink rounded-xl font-bold transition-all"
             >
               Login
             </button>
 
             <div className="text-center mb-4">
               <span className="text-gray-800">Don't have an account? </span>
-              <Link to="/signup" className="text-violet-600 font-bold hover:underline">
+              <Link to="/signup" className="text-[#8A5F00] font-bold hover:underline">
                 Signup
               </Link>
             </div>
@@ -100,7 +100,7 @@ const Login = () => {
             <div className="text-center">
               <button
                 onClick={() => setShowReset(true)}
-                className="text-violet-600 font-bold hover:underline"
+                className="text-[#8A5F00] font-bold hover:underline"
               >
                 Forgot Password?
               </button>
@@ -113,18 +113,18 @@ const Login = () => {
               placeholder="Enter your email"
               value={resetEmail}
               onChange={(e) => setResetEmail(e.target.value)}
-              className="w-full mb-4 px-4 py-2 rounded-xl border border-violet-200 bg-white/50 outline-none text-violet-700 placeholder-violet-400"
+              className="w-full mb-4 px-4 py-2 rounded-xl border border-gray-200 bg-white/50 outline-none text-ink placeholder-gray-400"
             />
             <button
               onClick={handleForgotPassword}
-              className="w-full mb-4 py-3 bg-violet-600 hover:bg-violet-700 text-white rounded-xl font-bold transition-all"
+              className="w-full mb-4 py-3 bg-accent hover:bg-[#D19400] text-ink rounded-xl font-bold transition-all"
             >
               Send Reset Email
             </button>
             <div className="text-center">
               <button
                 onClick={() => setShowReset(false)}
-                className="text-violet-600 font-bold hover:underline"
+                className="text-[#8A5F00] font-bold hover:underline"
               >
                 Back to Login
               </button>

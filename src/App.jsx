@@ -26,6 +26,7 @@ import { Toaster } from "react-hot-toast";
 import { ProtectedRouteForUser } from "./protectedRoute/ProtectedRouteForUser";
 import { ProtectedRouteForAdmin } from "./protectedRoute/ProtectedRouteForAdmin";
 import MyWishlist from "./pages/user/MyWishlist";
+import Chatbot from "./components/chatbot/Chatbot";
 
 
 
@@ -125,6 +126,7 @@ const App = () => {
         <ScrollTop />
         <AnimatedRoutes />
         <Toaster position="top-center" toastOptions={{ duration: 2000 }} />
+        <Chatbot />
       </Router>
     </MyState>
   );

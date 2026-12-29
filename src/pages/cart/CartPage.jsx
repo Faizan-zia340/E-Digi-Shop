@@ -1,3 +1,4 @@
+import { formatPrice, displayTitle, productImage } from "../../utils/productDisplay";
 import { useDispatch, useSelector } from "react-redux";
 import Layout from "../../components/layout/Layout";
 import { Trash } from "lucide-react";
@@ -20,7 +21,7 @@ const CartPage = () => {
 
   const deleteCart = (item) => {
     dispatch(deleteFromCart(item));
-    toast("🗑️ Removed from cart");
+    toast(" Removed from cart");
   };
 
   const handleIncrement = (id) => dispatch(incrementQuantity(id));
@@ -40,6 +41,7 @@ const CartPage = () => {
     address: "",
     pincode: "",
     mobileNumber: "",
+    paymentMethod: "Cash on Delivery",
     time: Timestamp.now(),
     date: new Date().toLocaleString("en-US", {
       month: "short",
@@ -80,8 +82,9 @@ const CartPage = () => {
         address: "",
         pincode: "",
         mobileNumber: "",
+        paymentMethod: "Cash on Delivery",
       });
-      toast.success("✅ Order placed successfully!");
+      toast.success(" Order placed successfully!");
     } catch (error) {
       console.log(error);
       toast.error("Something went wrong");
@@ -90,7 +93,7 @@ const CartPage = () => {
 
   return (
     <Layout>
-      <div className="min-h-screen bg-gradient-to-br from-violet-100 via-white to-pink-50 py-10">
+      <div className="min-h-screen bg-[#FAF8F3] py-10">
         <div className="container mx-auto px-4 max-w-7xl">
           <motion.h1
             initial={{ opacity: 0, y: -15 }}
@@ -107,7 +110,7 @@ const CartPage = () => {
             transition={{ duration: 0.5 }}
             className="grid lg:grid-cols-12 gap-10"
           >
-            {/* 🛒 Cart Items */}
+            {/*  Cart Items */}
             <section className="lg:col-span-8 bg-white rounded-2xl shadow-lg p-6">
               {cartItems.length > 0 ? (
                 <ul className="space-y-6">
@@ -118,19 +121,19 @@ const CartPage = () => {
   key={index}
   whileHover={{ scale: 1.02 }}
   transition={{ duration: 0.3 }}
-  className="flex flex-col sm:flex-row sm:items-center sm:justify-between bg-violet-50 rounded-xl shadow-sm p-4 gap-4"
+  className="flex flex-col sm:flex-row sm:items-center sm:justify-between bg-[#EEF1F3] rounded-xl shadow-sm p-4 gap-4"
 >
   {/* Product info */}
   <div className="flex items-center gap-4">
     <img
-      src={productImageUrl}
-      alt={title}
-      className="w-20 h-20 sm:w-24 sm:h-24 rounded-lg object-cover border border-violet-100"
+      src={productImage(item)} loading="lazy"
+      alt={displayTitle(title)}
+      className="w-20 h-20 sm:w-24 sm:h-24 rounded-lg object-cover border border-gray-200"
     />
     <div>
-      <h3 className="font-semibold text-gray-800 text-base sm:text-lg">{title}</h3>
+      <h3 className="font-semibold text-gray-800 text-base sm:text-lg">{displayTitle(title)}</h3>
       <p className="text-sm text-gray-500">{category}</p>
-      <p className="font-bold text-violet-600 mt-1">Rs :{price}</p>
+      <p className="font-bold text-[#8A5F00] mt-1">{formatPrice(price)}</p>
     </div>
   </div>
 
@@ -138,7 +141,7 @@ const CartPage = () => {
   <div className="flex items-center justify-center sm:justify-end gap-3 flex-wrap">
     <button
       onClick={() => handleDecrement(id)}
-      className="w-8 h-8 sm:w-7 sm:h-7 rounded-full bg-violet-200 hover:bg-violet-300 text-gray-700 font-bold"
+      className="w-8 h-8 sm:w-7 sm:h-7 rounded-full bg-accent hover:bg-[#D19400] text-gray-700 font-bold"
     >
       -
     </button>
@@ -150,7 +153,7 @@ const CartPage = () => {
     />
     <button
       onClick={() => handleIncrement(id)}
-      className="w-8 h-8 sm:w-7 sm:h-7 rounded-full bg-violet-200 hover:bg-violet-300 text-gray-700 font-bold"
+      className="w-8 h-8 sm:w-7 sm:h-7 rounded-full bg-accent hover:bg-[#D19400] text-gray-700 font-bold"
     >
       +
     </button>
@@ -173,12 +176,12 @@ const CartPage = () => {
                   animate={{ opacity: 1 }}
                   className="text-center text-gray-600 text-lg py-20"
                 >
-                  🛒 Your cart is empty. Add something amazing!
+                   Your cart is empty.
                 </motion.p>
               )}
             </section>
 
-            {/* 💰 Summary Section */}
+            {/*  Summary Section */}
             <motion.section
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
@@ -191,7 +194,7 @@ const CartPage = () => {
               <dl className="space-y-3 text-gray-700">
                 <div className="flex justify-between">
                   <dt>Items ({cartItemTotal})</dt>
-                  <dd>{cartTotal}</dd>
+                  <dd>{formatPrice(cartTotal)}</dd>
                 </div>
                 <div className="flex justify-between">
                   <dt>Delivery</dt>
@@ -199,7 +202,7 @@ const CartPage = () => {
                 </div>
                 <div className="flex justify-between border-t pt-3 font-bold text-gray-900">
                   <dt>Total</dt>
-                  <dd>Rs : {cartTotal}</dd>
+                  <dd>{formatPrice(cartTotal)}</dd>
                 </div>
               </dl>
 
@@ -209,6 +212,7 @@ const CartPage = () => {
                     addressInfo={addressInfo}
                     setAddressInfo={setAddressInfo}
                     buyNowFunction={buyNowFunction}
+                    total={cartTotal}
                   />
                 ) : (
                   <Navigate to="/login" />

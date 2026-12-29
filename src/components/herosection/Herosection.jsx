@@ -47,7 +47,7 @@ const HeroSection = () => {
   };
 
   return (
-    <section className="w-full flex flex-col lg:flex-row items-center justify-center bg-gray-50 px-6 lg:px-16 py-10 lg:py-20 overflow-hidden">
+    <section className="w-full flex flex-col lg:flex-row items-center justify-center bg-paper px-6 lg:px-16 py-10 lg:py-20 overflow-hidden">
       {/* Left Side: Text */}
       <motion.div
         initial={{ x: -100, opacity: 0 }}
@@ -55,8 +55,8 @@ const HeroSection = () => {
         transition={{ duration: 0.8 }}
         className="w-full lg:w-1/2 flex flex-col justify-center text-left"
       >
-        <h1 className="text-4xl lg:text-5xl font-extrabold text-violet-800 mb-4 leading-tight">
-          Welcome to <span className="text-violet-600">E-Digi Shop</span>
+        <h1 className="text-4xl lg:text-5xl font-extrabold text-ink mb-4 leading-tight">
+          Electronics, fashion and books, <span className="text-accent">delivered across Pakistan</span>
         </h1>
 
         <motion.p
@@ -72,7 +72,7 @@ const HeroSection = () => {
 
         <button
           onClick={handleScroll}
-          className="bg-violet-600 hover:bg-violet-700 text-white py-3 px-6 rounded-lg w-max transition-all text-base font-medium shadow-md"
+          className="bg-accent hover:bg-[#D19400] text-ink py-3 px-6 rounded-lg w-max transition-all text-base font-medium shadow-md"
         >
           Shop Now
         </button>

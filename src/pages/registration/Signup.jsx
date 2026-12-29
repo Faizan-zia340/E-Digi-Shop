@@ -48,43 +48,43 @@ const Signup = () => {
   };
 
   return (
-    <div className="flex justify-center items-center min-h-screen bg-gradient-to-br from-violet-100 via-white to-violet-50">
+    <div className="flex justify-center items-center min-h-screen bg-[#FAF8F3]">
       {loading && <Loader />}
-      <div className="w-full max-w-md p-8 bg-white/70 backdrop-blur-md border border-violet-200 rounded-2xl shadow-xl">
-        <h2 className="text-center text-3xl font-bold text-violet-700 mb-8">Signup</h2>
+      <div className="w-full max-w-md p-8 bg-white border border-gray-200 rounded-2xl shadow-xl">
+        <h2 className="text-center text-3xl font-bold text-ink mb-8">Signup</h2>
 
         <input
           type="text"
           placeholder="Full Name"
           value={userSignup.name}
           onChange={(e) => setUserSignup({ ...userSignup, name: e.target.value })}
-          className="w-full mb-4 px-4 py-2 rounded-xl border border-violet-200 bg-white/50 outline-none text-violet-700 placeholder-violet-400"
+          className="w-full mb-4 px-4 py-2 rounded-xl border border-gray-200 bg-white/50 outline-none text-ink placeholder-gray-400"
         />
         <input
           type="email"
           placeholder="Email Address"
           value={userSignup.email}
           onChange={(e) => setUserSignup({ ...userSignup, email: e.target.value })}
-          className="w-full mb-4 px-4 py-2 rounded-xl border border-violet-200 bg-white/50 outline-none text-violet-700 placeholder-violet-400"
+          className="w-full mb-4 px-4 py-2 rounded-xl border border-gray-200 bg-white/50 outline-none text-ink placeholder-gray-400"
         />
         <input
           type="password"
           placeholder="Password"
           value={userSignup.password}
           onChange={(e) => setUserSignup({ ...userSignup, password: e.target.value })}
-          className="w-full mb-6 px-4 py-2 rounded-xl border border-violet-200 bg-white/50 outline-none text-violet-700 placeholder-violet-400"
+          className="w-full mb-6 px-4 py-2 rounded-xl border border-gray-200 bg-white/50 outline-none text-ink placeholder-gray-400"
         />
 
         <button
           onClick={userSignupFunction}
-          className="w-full mb-4 py-3 bg-violet-600 hover:bg-violet-700 text-white rounded-xl font-bold transition-all"
+          className="w-full mb-4 py-3 bg-accent hover:bg-[#D19400] text-ink rounded-xl font-bold transition-all"
         >
           Signup
         </button>
 
         <div className="text-center text-gray-800">
           Already have an account?{" "}
-          <Link to="/login" className="text-violet-600 font-bold hover:underline">
+          <Link to="/login" className="text-[#8A5F00] font-bold hover:underline">
             Login
           </Link>
         </div>

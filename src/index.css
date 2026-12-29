@@ -2,8 +2,4 @@
 @tailwind components;
 @tailwind utilities;
 
-
-
-
-
-
+body { background: #F4F6F7; color: #3A0F24; }

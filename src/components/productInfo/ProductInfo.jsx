@@ -1,3 +1,4 @@
+import { formatPrice, displayTitle, productImage } from "../../utils/productDisplay";
 import { useContext, useEffect, useState } from "react";
 import Layout from "../../components/layout/Layout";
 import myContext from "../../context/myContext";
@@ -35,12 +36,12 @@ const ProductInfo = () => {
 
   const addCart = (item) => {
     dispatch(addToCart(item));
-    toast.success("🛒 Added to cart");
+    toast.success(" Added to cart");
   };
 
   const deleteCart = (item) => {
     dispatch(deleteFromCart(item));
-    toast("🛒 Removed from cart");
+    toast(" Removed from cart");
   };
 
   useEffect(() => {
@@ -53,7 +54,7 @@ const ProductInfo = () => {
 
   return (
     <Layout>
-      <section className="h-screen flex items-center justify-center bg-gradient-to-br from-violet-100 via-white to-violet-50 font-poppins overflow-hidden">
+      <section className="h-screen flex items-center justify-center bg-[#FAF8F3] font-poppins overflow-hidden">
         {loading ? (
           <div className="flex justify-center items-center">
             <Loader />
@@ -63,7 +64,7 @@ const ProductInfo = () => {
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.6 }}
-            className="max-w-6xl mx-auto flex flex-col md:flex-row bg-white/80 backdrop-blur-lg rounded-3xl shadow-xl overflow-hidden border border-violet-100"
+            className="max-w-6xl mx-auto flex flex-col md:flex-row bg-white/80 backdrop-blur-lg rounded-3xl shadow-xl overflow-hidden border border-gray-200"
           >
             {/* Product Image */}
             <motion.div
@@ -73,7 +74,7 @@ const ProductInfo = () => {
               className="md:w-1/2 w-full relative group"
             >
               <img
-                src={product?.productImageUrl}
+                src={productImage(product)} loading="lazy"
                 alt={product?.title}
                 className="w-full h-[30rem] object-cover md:rounded-l-3xl group-hover:scale-105 transition-transform duration-700 ease-in-out"
               />
@@ -86,14 +87,14 @@ const ProductInfo = () => {
               transition={{ duration: 0.7, delay: 0.2 }}
               className="md:w-1/2 w-full p-8 flex flex-col justify-center bg-white/90"
             >
-              <h2 className="text-3xl font-bold text-violet-700 mb-2">
+              <h2 className="text-3xl font-bold text-ink mb-2">
                 {product?.title}
               </h2>
               <p className="text-gray-600 mb-4 text-sm uppercase tracking-wide">
-                E-Digi Shop Exclusive
+                In stock
               </p>
-              <p className="text-2xl font-extrabold text-violet-600 mb-6">
-                Rs : {product?.price}
+              <p className="text-2xl font-extrabold text-[#8A5F00] mb-6">
+                {formatPrice(product?.price)}
               </p>
 
               <h3 className="text-lg font-semibold text-gray-800 mb-2">
@@ -115,7 +116,7 @@ const ProductInfo = () => {
                 <motion.button
                   whileTap={{ scale: 0.95 }}
                   onClick={() => addCart(product)}
-                  className="w-full py-3 rounded-full text-white font-semibold bg-violet-600 hover:bg-violet-700 transition-all shadow-md"
+                  className="w-full py-3 rounded-full text-white font-semibold bg-accent hover:bg-[#D19400] transition-all shadow-md"
                 >
                   Add to Cart
                 </motion.button>

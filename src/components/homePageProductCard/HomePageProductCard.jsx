@@ -1,3 +1,4 @@
+import { formatPrice, displayTitle, productImage } from "../../utils/productDisplay";
 import { useContext, useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 import myContext from "../../context/myContext";
@@ -17,23 +18,23 @@ const HomePageProductCard = () => {
   const cartItems = useSelector((state) => state.cart);
   const dispatch = useDispatch();
 
-  // 🧡 Wishlist State
+  //  Wishlist State
   const [wishlist, setWishlist] = useState(
     JSON.parse(localStorage.getItem("wishlist")) || []
   );
 
-  // 🛒 Add / Remove Cart
+  //  Add / Remove Cart
   const addCart = (item) => {
     dispatch(addToCart(item));
-    toast.success("🛒 Added to cart");
+    toast.success(" Added to cart");
   };
 
   const deleteCart = (item) => {
     dispatch(deleteFromCart(item));
-    toast.error("🗑️ Removed from cart");
+    toast.error(" Removed from cart");
   };
 
-  // ❤️ Toggle Wishlist
+  //  Toggle Wishlist
   const toggleWishlist = async (id) => {
     const pid = id.toString();
 
@@ -47,8 +48,8 @@ const HomePageProductCard = () => {
       localStorage.setItem("wishlist", JSON.stringify(updated));
       toast(
         wishlist.includes(pid)
-          ? "💔 Removed from wishlist"
-          : "❤️ Added to wishlist"
+          ? " Removed from wishlist"
+          : " Added to wishlist"
       );
       return;
     }
@@ -58,11 +59,11 @@ const HomePageProductCard = () => {
     if (wishlist.includes(pid)) {
       await deleteDoc(itemRef);
       setWishlist(wishlist.filter((wid) => wid !== pid));
-      toast("💔 Removed from wishlist");
+      toast(" Removed from wishlist");
     } else {
       await setDoc(itemRef, { addedAt: Date.now() });
       setWishlist([...wishlist, pid]);
-      toast("❤️ Added to wishlist");
+      toast(" Added to wishlist");
     }
   };
 
@@ -72,8 +73,8 @@ const HomePageProductCard = () => {
   }, [cartItems]);
 
   return (
-    <div className="py-12 bg-gradient-to-br from-violet-100 via-white to-violet-50">
-      <h1 className="text-center mb-10 text-3xl lg:text-4xl font-extrabold text-violet-800 tracking-wide">
+    <div className="py-12 bg-[#FAF8F3]">
+      <h1 className="text-center mb-10 text-3xl lg:text-4xl font-extrabold text-ink tracking-wide">
         Bestselling Products
       </h1>
 
@@ -95,9 +96,9 @@ const HomePageProductCard = () => {
                   key={index}
                   whileHover={{ scale: 1.03 }}
                   transition={{ duration: 0.3 }}
-                  className="relative bg-white/80 backdrop-blur-md border border-violet-100 rounded-2xl overflow-hidden shadow-md hover:shadow-2xl"
+                  className="relative bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-md hover:shadow-2xl"
                 >
-                  {/* ❤️ Wishlist Icon */}
+                  {/*  Wishlist Icon */}
                   <div className="absolute top-3 right-3 z-20">
                     <Heart
                       onClick={() => toggleWishlist(id)}
@@ -114,8 +115,8 @@ const HomePageProductCard = () => {
                   <div className="relative group">
                     <img
                       onClick={() => navigate(`/productinfo/${id}`)}
-                      src={productImageUrl}
-                      alt={title}
+                      src={productImage(item)} loading="lazy"
+                      alt={displayTitle(title)}
                       className="w-full h-64 object-cover rounded-2xl transition-transform duration-700 group-hover:scale-110 cursor-pointer"
                     />
 
@@ -131,7 +132,7 @@ const HomePageProductCard = () => {
                       ) : (
                         <button
                           onClick={() => addCart(item)}
-                          className="bg-violet-600 hover:bg-violet-700 text-white font-semibold py-2 px-6 rounded-full transition-all shadow-md"
+                          className="bg-accent hover:bg-[#D19400] text-ink font-semibold py-2 px-6 rounded-full transition-all shadow-md"
                         >
                           Add to Cart
                         </button>
@@ -139,7 +140,7 @@ const HomePageProductCard = () => {
 
                       <button
                         onClick={() => navigate(`/productinfo/${id}`)}
-                        className="bg-white text-violet-700 font-semibold py-2 px-6 rounded-full shadow-md hover:bg-violet-100 transition-all"
+                        className="bg-white text-ink font-semibold py-2 px-6 rounded-full shadow-md hover:bg-[#EEF1F3] transition-all"
                       >
                         View Details
                       </button>
@@ -148,14 +149,11 @@ const HomePageProductCard = () => {
 
                   {/* Product Info */}
                   <div className="p-5 text-center">
-                    <h2 className="text-xs text-violet-700 font-semibold mb-1 uppercase tracking-wide">
-                      E-Digi Shop
-                    </h2>
                     <h1 className="text-lg font-bold text-gray-800 truncate">
                       {title}
                     </h1>
-                    <p className="text-xl font-extrabold text-violet-600 mt-1">
-                      Rs : {price}
+                    <p className="text-xl font-extrabold text-[#8A5F00] mt-1">
+                      {formatPrice(price)}
                     </p>
                   </div>
                 </motion.div>

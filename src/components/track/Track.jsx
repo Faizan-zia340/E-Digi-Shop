@@ -4,8 +4,8 @@ import { motion } from "framer-motion";
 const Track = () => {
   const items = [
     {
-      title: "Premium T-Shirts",
-      text: "Our T-Shirts are 100% made of cotton, offering comfort, quality, and durability.",
+      title: "Checked before dispatch",
+      text: "Each order is checked against its listing before it is packed.",
       icon: (
         <path
           strokeLinecap="round"
@@ -16,7 +16,7 @@ const Track = () => {
     },
     {
       title: "Fast Delivery",
-      text: "We ensure your orders are delivered safely and quickly to your doorstep.",
+      text: "Delivery details are confirmed with you after the order is placed.",
       icon: (
         <path
           strokeLinecap="round"
@@ -27,7 +27,7 @@ const Track = () => {
     },
     {
       title: "Customer Support",
-      text: "Our dedicated support team is available 24/7 to assist you anytime.",
+      text: "Use the help chat on this page for delivery, returns and payment questions.",
       icon: (
         <path
           strokeLinecap="round"
@@ -52,9 +52,9 @@ const Track = () => {
               viewport={{ once: true }}
               className="p-4 md:w-1/3 sm:w-1/2 w-full"
             >
-              <div className="border-2 border-gray-200 bg-gray-100 hover:shadow-2xl hover:shadow-violet-100 shadow-[inset_0_0_2px_rgba(0,0,0,0.6)] px-4 py-8 rounded-2xl transition-all duration-300">
+              <div className="border-2 border-gray-200 bg-gray-100 hover:shadow-2xl  shadow-[inset_0_0_2px_rgba(0,0,0,0.6)] px-4 py-8 rounded-2xl transition-all duration-300">
                 <svg
-                  className="text-violet-600 w-12 h-12 mb-4 inline-block"
+                  className="text-[#8A5F00] w-12 h-12 mb-4 inline-block"
                   xmlns="http://www.w3.org/2000/svg"
                   fill="none"
                   viewBox="0 0 24 24"

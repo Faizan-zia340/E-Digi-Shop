@@ -1,4 +1,5 @@
 
+import { formatPrice, displayTitle, productImage } from "../../utils/productDisplay";
 import { useContext, useEffect, useState } from "react";
 import Layout from "../../components/layout/Layout";
 import myContext from "../../context/myContext";
@@ -64,7 +65,7 @@ const ProductInfo = () => {
               <div className="w-full px-4 mb-8 md:w-1/2 md:mb-0">
                 <img
                   className="w-full lg:h-[39em] rounded-xl shadow-lg"
-                  src={product?.productImageUrl}
+                  src={productImage(product)} loading="lazy"
                   alt={product?.title}
                 />
               </div>
@@ -78,7 +79,7 @@ const ProductInfo = () => {
 
                   {/* Price */}
                   <p className="inline-block text-2xl font-semibold text-gray-700 dark:text-gray-300 mb-4">
-                    Rs: {product?.price}
+                    {formatPrice(product?.price)}
                   </p>
 
                   {/* Description */}
@@ -103,7 +104,7 @@ const ProductInfo = () => {
                     ) : (
                       <button
                         onClick={() => addCart(product)}
-                        className="w-full px-4 py-3 text-white bg-violet-600 hover:bg-violet-700 rounded-xl font-semibold transition-all duration-200 shadow-md"
+                        className="w-full px-4 py-3 text-ink bg-accent hover:bg-[#D19400] rounded-xl font-semibold transition-all duration-200 shadow-md"
                       >
                         Add To Cart
                       </button>
@@ -111,7 +112,7 @@ const ProductInfo = () => {
                   </div>
 
                   {/* Buy Now Button */}
-                  <button className="w-full px-4 py-3 text-white bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 rounded-xl font-semibold transition-all duration-300 shadow-lg">
+                  <button className="w-full px-4 py-3 text-ink bg-accent hover:bg-[#D19400] rounded-xl font-semibold transition-all duration-300 shadow-lg">
                     Buy Now
                   </button>
                 </div>
