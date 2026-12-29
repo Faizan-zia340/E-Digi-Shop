@@ -1,4 +1,5 @@
 import { formatPrice, displayTitle, displayCategory, productImage } from "../../utils/productDisplay";
+import { safeParse } from "../../utils/session";
 import { useNavigate, useParams } from "react-router";
 import Layout from "../../components/layout/Layout";
 import { useContext, useEffect, useState } from "react";
@@ -28,7 +29,7 @@ const CategoryPage = () => {
 
   //  Wishlist State
   const [wishlist, setWishlist] = useState(
-    JSON.parse(localStorage.getItem("wishlist")) || []
+    safeParse("wishlist", [])
   );
 
   //  Add / Remove from cart

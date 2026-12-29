@@ -1,4 +1,5 @@
 import { formatPrice, displayTitle, productImage } from "../../utils/productDisplay";
+import { safeParse } from "../../utils/session";
 import { useContext, useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 import myContext from "../../context/myContext";
@@ -20,7 +21,7 @@ const HomePageProductCard = () => {
 
   //  Wishlist State
   const [wishlist, setWishlist] = useState(
-    JSON.parse(localStorage.getItem("wishlist")) || []
+    safeParse("wishlist", [])
   );
 
   //  Add / Remove Cart

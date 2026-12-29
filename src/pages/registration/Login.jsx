@@ -4,9 +4,9 @@ import { Link, useNavigate } from "react-router-dom";
 import myContext from "../../context/myContext";
 import toast from "react-hot-toast";
 import { signInWithEmailAndPassword, sendPasswordResetEmail } from "firebase/auth";
-import { auth, fireDB } from "../../firebase/FirebaseConfig";
+import { auth } from "../../firebase/FirebaseConfig";
 import Loader from "../../components/loader/Loader";
-import { collection, onSnapshot, query, where } from "firebase/firestore";
+import { fetchProfile } from "../../protectedRoute/AuthGuard";
 
 const Login = () => {
   const { loading, setLoading } = useContext(myContext);
@@ -25,17 +25,13 @@ const Login = () => {
     setLoading(true);
     try {
       const users = await signInWithEmailAndPassword(auth, userLogin.email, userLogin.password);
-      const q = query(collection(fireDB, "user"), where("uid", "==", users?.user?.uid));
-      const data = onSnapshot(q, (snapshot) => {
-        let user;
-        snapshot.forEach((doc) => (user = doc.data()));
-        localStorage.setItem("users", JSON.stringify(user));
-        setUserLogin({ email: "", password: "" });
-        toast.success("Login Successful");
-        setLoading(false);
-        user.role === "user" ? navigate("/user-dashboard") : navigate("/admin-dashboard");
-      });
-      return () => data;
+      const user = await fetchProfile(users.user.uid);
+      if (!user) throw new Error("Profile not found");
+      localStorage.setItem("users", JSON.stringify(user));
+      setUserLogin({ email: "", password: "" });
+      toast.success("Login successful");
+      setLoading(false);
+      user.role === "admin" ? navigate("/admin-dashboard") : navigate("/user-dashboard");
     } catch (error) {
       console.error(error);
       toast.error("Login Failed");
@@ -45,17 +41,17 @@ const Login = () => {
 
   const handleForgotPassword = async () => {
     if (!resetEmail) {
-      toast.error("Please enter your email");
+      toast.error("Enter your email address first");
       return;
     }
     try {
-      await sendPasswordResetEmail(auth, resetEmail);
-      toast.success("Reset email sent!");
+      await sendPasswordResetEmail(auth, resetEmail.trim());
+      toast.success("Password reset email sent. Check your inbox.");
       setResetEmail("");
       setShowReset(false);
     } catch (error) {
       console.error(error);
-      toast.error("Failed to send reset email");
+      toast.error("Could not send the reset email. Check the email address and try again.");
     }
   };
 
@@ -64,7 +60,8 @@ const Login = () => {
       {loading && <Loader />}
 
       <div className="w-full max-w-md p-8 bg-white border border-gray-200 rounded-2xl shadow-xl">
-        <h2 className="text-center text-3xl font-bold text-ink mb-8">Login</h2>
+        <h2 className="text-center text-3xl font-bold text-ink mb-2">{showReset ? "Reset password" : "Login"}</h2>
+        <p className="text-center text-sm text-gray-600 mb-8">{showReset ? "Enter the email you used for your user or admin account. We will send you a link to set a new password." : "Use your user or admin account."}</p>
 
         {!showReset ? (
           <>
@@ -99,7 +96,7 @@ const Login = () => {
 
             <div className="text-center">
               <button
-                onClick={() => setShowReset(true)}
+                onClick={() => { setResetEmail(userLogin.email); setShowReset(true); }}
                 className="text-[#8A5F00] font-bold hover:underline"
               >
                 Forgot Password?

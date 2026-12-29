@@ -1,4 +1,5 @@
 import { formatPrice, displayTitle, productImage } from "../../utils/productDisplay";
+import { safeParse } from "../../utils/session";
 import { useNavigate } from "react-router";
 import Layout from "../../components/layout/Layout";
 import { useContext, useEffect, useState } from "react";
@@ -57,8 +58,7 @@ const AllProduct = () => {
       setUnsubscribeWishlist(() => unsub);
       return () => unsub();
     } else {
-      const local = localStorage.getItem("wishlist");
-      setWishlist(local ? JSON.parse(local) : []);
+      setWishlist(safeParse("wishlist", []));
     }
   }, [user]);
 

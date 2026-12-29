@@ -1,4 +1,5 @@
 import { useState, useContext } from "react";
+import { getStoredUser } from "../../utils/session";
 import myContext from "../../context/myContext";
  import ProductDetail from '../../components/admins/ProductDetail'
 import OrderDetail from '../../components/admins/OrderDetail';
@@ -7,7 +8,7 @@ import { LayoutDashboard, Package, ShoppingBag, Users } from "lucide-react";
 
 
 const AdminDashboard = () => {
-  const user = JSON.parse(localStorage.getItem("users"));
+  const user = getStoredUser();
   const context = useContext(myContext);
   const { getAllProduct, getAllOrder, getAllUser } = context;
 

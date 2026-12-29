@@ -1,8 +1,10 @@
 /* eslint-disable react/prop-types */
 import { useEffect, useState } from 'react';
 import MyContext from './myContext';
-import { collection, deleteDoc, doc, onSnapshot, orderBy, query } from 'firebase/firestore';
-import { fireDB } from '../firebase/FirebaseConfig';
+import { collection, deleteDoc, doc, onSnapshot, orderBy, query, where } from 'firebase/firestore';
+import { onAuthStateChanged } from 'firebase/auth';
+import { auth, fireDB } from '../firebase/FirebaseConfig';
+import { fetchProfile } from '../protectedRoute/AuthGuard';
 import toast from 'react-hot-toast';
 import { LOCAL_PRODUCTS, normalizeProduct } from '../utils/productDisplay';
 
@@ -56,10 +58,12 @@ function MyState({ children }) {
     const getAllOrderFunction = async () => {
         setLoading(true);
         try {
-            const q = query(
-                collection(fireDB, "order"),
-                orderBy('time')
-            );
+            const current = auth.currentUser;
+            if (!current) { setGetAllOrder([]); setLoading(false); return; }
+            const profile = await fetchProfile(current.uid);
+            const q = profile?.role === 'admin'
+                ? query(collection(fireDB, "order"), orderBy('time'))
+                : query(collection(fireDB, "order"), where('userid', '==', current.uid));
             const data = onSnapshot(q, (QuerySnapshot) => {
                 let orderArray = [];
                 QuerySnapshot.forEach((doc) => {
@@ -102,10 +106,10 @@ function MyState({ children }) {
     const getAllUserFunction = async () => {
         setLoading(true);
         try {
-            const q = query(
-                collection(fireDB, "user"),
-                orderBy('time')
-            );
+            const current = auth.currentUser;
+            const profile = current ? await fetchProfile(current.uid) : null;
+            if (profile?.role !== 'admin') { setGetAllUser([]); setLoading(false); return; }
+            const q = query(collection(fireDB, "user"), orderBy('time'));
             const data = onSnapshot(q, (QuerySnapshot) => {
                 let userArray = [];
                 QuerySnapshot.forEach((doc) => {
@@ -123,8 +127,10 @@ function MyState({ children }) {
 
     useEffect(() => {
         getAllProductFunction();
-        getAllOrderFunction();
-        getAllUserFunction();
+        return onAuthStateChanged(auth, () => {
+            getAllOrderFunction();
+            getAllUserFunction();
+        });
     }, []);
     return (
         <MyContext.Provider value={{

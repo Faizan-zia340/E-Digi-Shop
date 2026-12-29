@@ -1,4 +1,7 @@
 import { useState, useContext } from "react";
+import { getStoredUser, clearStoredUser } from "../../utils/session";
+import { signOut } from "firebase/auth";
+import { auth } from "../../firebase/FirebaseConfig";
 import Layout from "../../components/layout/Layout";
 import { LogOut, Package, Heart, User, LayoutDashboard } from "lucide-react";
 import myContext from "../../context/myContext";
@@ -8,12 +11,12 @@ import { useNavigate } from "react-router";
 
 const UserDashboard = () => {
   const [activeTab, setActiveTab] = useState("overview");
-  const user = JSON.parse(localStorage.getItem("users"));
+  const user = getStoredUser();
   const { loading, getAllOrder } = useContext(myContext);
   const navigate = useNavigate();
 
   const logout = () => {
-    localStorage.clear("users");
+    clearStoredUser(); signOut(auth).catch(() => {});
     navigate("/login");
   };
 

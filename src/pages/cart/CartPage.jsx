@@ -1,4 +1,5 @@
 import { formatPrice, displayTitle, displayCategory, displayPrice, productImage } from "../../utils/productDisplay";
+import { getStoredUser } from "../../utils/session";
 import { useDispatch, useSelector } from "react-redux";
 import Layout from "../../components/layout/Layout";
 import { Trash } from "lucide-react";
@@ -34,7 +35,7 @@ const CartPage = () => {
     localStorage.setItem("cart", JSON.stringify(cartItems));
   }, [cartItems]);
 
-  const user = JSON.parse(localStorage.getItem("users"));
+  const user = getStoredUser();
 
   const [addressInfo, setAddressInfo] = useState({
     name: "",

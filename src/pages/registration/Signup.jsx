@@ -5,7 +5,7 @@ import myContext from "../../context/myContext";
 import toast from "react-hot-toast";
 import { auth, fireDB } from "../../firebase/FirebaseConfig";
 import { createUserWithEmailAndPassword } from "firebase/auth";
-import { Timestamp, addDoc, collection } from "firebase/firestore";
+import { Timestamp, doc, setDoc } from "firebase/firestore";
 import Loader from "../../components/loader/Loader";
 
 const Signup = () => {
@@ -20,22 +20,30 @@ const Signup = () => {
   });
 
   const userSignupFunction = async () => {
-    if (!userSignup.name || !userSignup.email || !userSignup.password) {
-      toast.error("All Fields are required");
+    if (!userSignup.name.trim() || !userSignup.email.trim() || !userSignup.password) {
+      toast.error("All fields are required");
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(userSignup.email.trim())) {
+      toast.error("Enter a valid email address");
+      return;
+    }
+    if (userSignup.password.length < 8) {
+      toast.error("Password must be at least 8 characters");
       return;
     }
     setLoading(true);
     try {
-      const users = await createUserWithEmailAndPassword(auth, userSignup.email, userSignup.password);
+      const users = await createUserWithEmailAndPassword(auth, userSignup.email.trim(), userSignup.password);
       const user = {
         name: userSignup.name,
         email: users.user.email,
         uid: users.user.uid,
-        role: userSignup.role,
+        role: "user",
         time: Timestamp.now(),
         date: new Date().toLocaleString("en-US", { month: "short", day: "2-digit", year: "numeric" }),
       };
-      await addDoc(collection(fireDB, "user"), user);
+      await setDoc(doc(fireDB, "user", users.user.uid), user);
       setUserSignup({ name: "", email: "", password: "" });
       toast.success("Signup Successfully");
       setLoading(false);
@@ -69,7 +77,7 @@ const Signup = () => {
         />
         <input
           type="password"
-          placeholder="Password"
+          placeholder="Password, at least 8 characters"
           value={userSignup.password}
           onChange={(e) => setUserSignup({ ...userSignup, password: e.target.value })}
           className="w-full mb-6 px-4 py-2 rounded-xl border border-gray-200 bg-white/50 outline-none text-ink placeholder-gray-400"

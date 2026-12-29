@@ -1,4 +1,7 @@
 
+import { getStoredUser, clearStoredUser } from "../../utils/session";
+import { signOut } from "firebase/auth";
+import { auth } from "../../firebase/FirebaseConfig";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
@@ -10,12 +13,12 @@ const Navbar = () => {
   const [showSearch, setShowSearch] = useState(false);
   const navigate = useNavigate();
 
-  const user = JSON.parse(localStorage.getItem("users"));
+  const user = getStoredUser();
   const cartItems = useSelector((state) => state.cart);
   const wishlistItems = useSelector((state) => state.wishlist || []); //  optional fallback
 
   const logout = () => {
-    localStorage.clear("users");
+    clearStoredUser(); signOut(auth).catch(() => {});
     navigate("/login");
   };
 
