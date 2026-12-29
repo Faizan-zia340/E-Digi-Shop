@@ -11,7 +11,7 @@ const sections = [
   {
     heading: "How to start a return",
     points: [
-      "Contact us first using the contact details at the bottom of this page. Please do not send an item back before we confirm the return instructions.",
+      "Please do not send an item back before we confirm the return instructions.",
       "Tell us the name, email address and mobile number used for the order, the product name and the reason for the return.",
       "For a damaged, faulty or wrong item, send clear photos of the item, the damage or fault, and the outer packaging with its label.",
       "Once we confirm the return, pack the item safely with everything that came with it and send it using the instructions we give you.",
@@ -61,7 +61,6 @@ const Returns = () => (
     title="Returns and Refunds"
     intro="This page explains how to return an item to E-Digi Shop, the time window that applies and how refunds are paid."
     sections={sections}
-    contact
     related={[
       { to: "/terms", label: "Terms and Conditions" },
       { to: "/privacy-policy", label: "Privacy Policy" },
