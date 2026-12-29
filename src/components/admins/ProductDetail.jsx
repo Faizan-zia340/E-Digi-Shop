@@ -1,105 +1,97 @@
 import toast from "react-hot-toast";
 import { useContext } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { deleteDoc, doc } from "firebase/firestore";
 import myContext from "../../context/myContext";
 import Loader from "../loader/Loader";
 import { fireDB } from "../../firebase/FirebaseConfig";
-import { doc } from "firebase/firestore";
-import { deleteDoc } from "firebase/firestore";
+import { displayCategory, displayPrice, displayTitle, formatPrice, productImage } from "../../utils/productDisplay";
 
-
-
+const productDate = (item) => {
+  if (item.date) return item.date;
+  const seconds = item.time?.seconds;
+  if (!seconds) return "Not set";
+  return new Date(seconds * 1000).toLocaleDateString("en-US", {
+    month: "short",
+    day: "2-digit",
+    year: "numeric",
+  });
+};
 
 const ProductDetail = () => {
-    const context = useContext(myContext);
-    const { loading, setLoading, getAllProduct, getAllProductFunction } = context;
-    // console.log(getAllProduct)
+  const { loading, setLoading, getAllProduct, getAllProductFunction } = useContext(myContext);
+  const navigate = useNavigate();
 
-    // navigate 
-    const navigate = useNavigate();
-
-    // Delete product 
-    const deleteProduct = async (id) => {
-        setLoading(true)
-        try {
-            await deleteDoc(doc(fireDB, 'products', id))
-            toast.success('Product Deleted successfully')
-            getAllProductFunction();
-            setLoading(false)
-        } catch (error) {
-            console.log(error)
-            setLoading(false)
-        }
+  const deleteProduct = async (id) => {
+    setLoading(true);
+    try {
+      await deleteDoc(doc(fireDB, "products", id));
+      toast.success("Product Deleted successfully");
+      getAllProductFunction();
+    } catch (error) {
+      console.log(error);
+      toast.error("Product delete failed");
+    } finally {
+      setLoading(false);
     }
+  };
 
-    return (
-        <div>
-            <div className="py-5 flex justify-between items-center">
-                {/* text  */}
-                <h1 className=" text-xl text-ink font-bold">All Products</h1>
-                {/* Add Product Button  */}
-                <Link to={'/addproduct'}>
-                    <button className="px-5 py-2 bg-accent text-ink font-semibold rounded-lg">Add Product</button>
-                </Link>
-            </div>
-    {/* Loading  */}
-    <div className="flex justify-center relative top-20">
-                {loading && <Loader />}
-            </div>
+  const cell = "border-l border-t border-ice px-4 py-3 text-sm text-slate-500 first:border-l-0";
+  const headings = ["S.No.", "Image", "Title", "Price", "Category", "Date", "Action", "Action"];
 
-            {/* table  */}
-            <div className="w-full overflow-x-auto mb-5">
-                <table className="min-w-[720px] w-full text-left border border-collapse sm:border-separate border-ice text-ink" >
-                    <tbody>
-                        <tr>
-                            <th scope="col" className="h-12 px-6 text-md border-l first:border-l-0 border-ice text-slate-700 bg-slate-100 font-bold fontPara">S.No.</th>
-                            <th scope="col" className="h-12 px-6 text-md border-l first:border-l-0 border-ice text-slate-700 bg-slate-100 font-bold fontPara">Image</th>
-                            <th scope="col" className="h-12 px-6 text-md font-bold fontPara border-l first:border-l-0 border-ice text-slate-700 bg-slate-100">Title</th>
-                            <th scope="col" className="h-12 px-6 text-md font-bold fontPara border-l first:border-l-0 border-ice text-slate-700 bg-slate-100">Price</th>
-                            <th scope="col" className="h-12 px-6 text-md font-bold fontPara border-l first:border-l-0 border-ice text-slate-700 bg-slate-100">Category</th>
-                            <th scope="col" className="h-12 px-6 text-md font-bold fontPara border-l first:border-l-0 border-ice text-slate-700 bg-slate-100">Date</th>
-                            <th scope="col" className="h-12 px-6 text-md font-bold fontPara border-l first:border-l-0 border-ice text-slate-700 bg-slate-100">Action</th>
-                            <th scope="col" className="h-12 px-6 text-md font-bold fontPara border-l first:border-l-0 border-ice text-slate-700 bg-slate-100">Action</th>
-                        </tr>
-                        
-                        {getAllProduct.map((item, index) => {
-                            const { id,title, price, category, date, productImageUrl } = item
-                            return (
-                                <tr key={id} className="text-ink">
-                                    <td className="h-12 px-6 text-md transition duration-300 border-t border-l first:border-l-0 border-ice stroke-slate-500 text-slate-500 ">
-                                        {index + 1}.
-                                    </td>
-                                    <td className="h-12 px-6 text-md transition duration-300 border-t border-l first:border-l-0 border-ice stroke-slate-500 text-slate-500 first-letter:uppercase ">
-                                        <div className="flex justify-center">
-                                            <img className="w-20 " src={productImageUrl} alt="" />
-                                        </div>
-                                    </td>
-                            <td className="h-12 px-6 text-md transition duration-300 border-t border-l first:border-l-0 border-ice stroke-slate-500 text-slate-500 first-letter:uppercase ">
-                                {title}
-                            </td>
-                            <td className="h-12 px-6 text-md transition duration-300 border-t border-l first:border-l-0 border-ice stroke-slate-500 text-slate-500 first-letter:uppercase ">
-                                {price}
-                            </td>
-                            <td className="h-12 px-6 text-md transition duration-300 border-t border-l first:border-l-0 border-ice stroke-slate-500 text-slate-500 first-letter:uppercase ">
-                                {category}
-                            </td>
-                            <td className="h-12 px-6 text-md transition duration-300 border-t border-l first:border-l-0 border-ice stroke-slate-500 text-slate-500 first-letter:uppercase ">
-                                {date}
-                            </td>
-                            <td onClick={()=> navigate(`/updateproduct/${id}`)}  className="h-12 px-6 text-md transition duration-300 border-t border-l first:border-l-0 border-ice stroke-slate-500  text-green-500 cursor-pointer ">
-                                Edit
-                            </td>
-                            <td onClick={()=> deleteProduct(id)} className="h-12 px-6 text-md transition duration-300 border-t border-l first:border-l-0 border-ice stroke-slate-500  text-red-500 cursor-pointer ">
-                                Delete
-                            </td>
-                        </tr>
-                             )
-                            })}
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    );
-}
+  return (
+    <div className="w-full min-w-0 max-w-full">
+      <div className="flex items-center justify-between gap-3 py-5">
+        <h1 className="text-xl font-bold text-ink">All Products</h1>
+        <Link to="/addproduct" className="shrink-0 rounded-lg bg-accent px-5 py-2 font-semibold text-ink">
+          Add Product
+        </Link>
+      </div>
+      {loading && <Loader />}
+      <div className="mb-5 w-full max-w-full overflow-x-auto rounded-lg border border-ice bg-white">
+        <table className="w-full min-w-[760px] border-collapse text-left text-ink">
+          <thead>
+            <tr>
+              {headings.map((heading, index) => (
+                <th key={`${heading}-${index}`} scope="col" className="whitespace-nowrap border-l border-ice bg-slate-100 px-4 py-3 text-sm font-bold text-slate-700 first:border-l-0">
+                  {heading}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {(getAllProduct || []).map((item, index) => (
+              <tr key={item.id || index}>
+                <td className={`${cell} whitespace-nowrap font-semibold text-ink`}>{index + 1}.</td>
+                <td className={cell}>
+                  <img src={productImage(item)} alt={displayTitle(item.title)} className="h-14 w-14 rounded object-cover" loading="lazy" />
+                </td>
+                <td className={`${cell} min-w-[170px] font-medium text-ink`}>{displayTitle(item.title)}</td>
+                <td className={`${cell} whitespace-nowrap font-semibold text-ink`}>{formatPrice(displayPrice(item))}</td>
+                <td className={`${cell} whitespace-nowrap`}>{displayCategory(item.category || "Not set")}</td>
+                <td className={`${cell} whitespace-nowrap`}>{productDate(item)}</td>
+                <td className={cell}>
+                  <button type="button" onClick={() => navigate(`/updateproduct/${item.id}`)} className="font-semibold text-green-600 hover:underline">
+                    Edit
+                  </button>
+                </td>
+                <td className={cell}>
+                  <button type="button" onClick={() => deleteProduct(item.id)} className="font-semibold text-red-500 hover:underline">
+                    Delete
+                  </button>
+                </td>
+              </tr>
+            ))}
+            {!getAllProduct?.length && (
+              <tr>
+                <td colSpan={headings.length} className="px-4 py-8 text-center text-slate-500">No products found.</td>
+              </tr>
+            )}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+};
 
 export default ProductDetail;

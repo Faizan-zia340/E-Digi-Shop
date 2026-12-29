@@ -7,6 +7,7 @@ import { Timestamp, doc, getDoc, setDoc } from "firebase/firestore";
 import { fireDB } from "../../firebase/FirebaseConfig";
 import toast from "react-hot-toast";
 import Loader from "../../components/loader/Loader";
+import AdminFormShell from "../../components/admins/AdminFormShell";
 
 const categoryList = [
     {
@@ -42,7 +43,6 @@ const UpdateProductPage = () => {
     // navigate 
     const navigate = useNavigate();
     const { id } = useParams()
-    console.log(id)
 
     // product state
     const [product, setProduct] = useState({
@@ -107,18 +107,8 @@ const UpdateProductPage = () => {
         getSingleProductFunction();
     }, []);
     return (
-        <div>
-            <div className='flex justify-center items-center min-h-screen bg-paper px-4 py-8'>
+        <AdminFormShell title="Update Product">
                 {loading && <Loader />}
-                {/* Login Form  */}
-                <div className="login_Form w-full max-w-md bg-white px-5 sm:px-8 py-6 border border-ice rounded-xl shadow-md">
-
-                    {/* Top Heading  */}
-                    <div className="mb-5">
-                        <h2 className='text-center text-2xl font-bold text-ink '>
-                            Update Product
-                        </h2>
-                    </div>
 
                     {/* Input One  */}
                     <div className="mb-3">
@@ -166,7 +156,7 @@ const UpdateProductPage = () => {
                                     productImageUrl: e.target.value
                                 })
                             }}
-                            placeholder='Product Image Url'
+                            placeholder='Product Image URL'
                             className='bg-paper border text-ink border-ice px-2 py-2 w-full max-w-full rounded-md outline-none placeholder-gray-400'
                         />
                     </div>
@@ -186,7 +176,7 @@ const UpdateProductPage = () => {
                             {categoryList.map((value, id) => {
                                 const { name } = value
                                 return (
-                                    <option className=" first-letter:uppercase" key={id} value={name}>{name}</option>
+                                    <option className=" first-letter:uppercase" key={id} value={name}>{name.charAt(0).toUpperCase() + name.slice(1)}</option>
                                 )
                             })}
                         </select>
@@ -216,9 +206,7 @@ const UpdateProductPage = () => {
                             Update Product
                         </button>
                     </div>
-                </div>
-            </div>
-        </div>
+        </AdminFormShell>
     );
 }
 

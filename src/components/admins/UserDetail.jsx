@@ -5,16 +5,16 @@ const UserDetail = () => {
     const context = useContext(myContext);
     const { getAllUser } = context;
     return (
-        <div>
-            <div>
+        <div className="w-full min-w-0 max-w-full">
+            <div className="w-full min-w-0 max-w-full">
                 <div className="py-5 flex justify-between items-center">
                     {/* text  */}
-                    <h1 className=" text-xl text-ink font-bold">All User</h1>
+                    <h1 className=" text-xl text-ink font-bold">All Users</h1>
                 </div>
 
                 {/* table  */}
-                <div className="w-full overflow-x-auto">
-                    <table className="min-w-[720px] w-full text-left border border-collapse sm:border-separate border-ice text-ink" >
+                <div className="w-full max-w-full overflow-x-auto rounded-lg border border-ice bg-white">
+                    <table className="min-w-[760px] w-full text-left border border-collapse sm:border-separate border-ice text-ink" >
                         <tbody>
                             <tr>
                                 <th scope="col"

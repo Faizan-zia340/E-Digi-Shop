@@ -100,7 +100,7 @@ function MyState({ children }) {
 
 
     /**========================================================================
-     *                           GET All User Function
+     *                           GET All Users Function
      *========================================================================**/
 
     const getAllUserFunction = async () => {

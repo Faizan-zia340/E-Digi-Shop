@@ -1,10 +1,13 @@
 import { useState, useContext } from "react";
-import { getStoredUser } from "../../utils/session";
+import { clearStoredUser, getStoredUser } from "../../utils/session";
+import { Link, useNavigate } from "react-router-dom";
+import { signOut } from "firebase/auth";
+import { auth } from "../../firebase/FirebaseConfig";
 import myContext from "../../context/myContext";
  import ProductDetail from '../../components/admins/ProductDetail'
 import OrderDetail from '../../components/admins/OrderDetail';
 import UserDetail from '../../components/admins/UserDetail'
-import { LayoutDashboard, Package, ShoppingBag, Users, Wallet } from "lucide-react";
+import { LayoutDashboard, Package, ShoppingBag, Users, Wallet, LogOut } from "lucide-react";
 import { formatPrice, displayPrice, displayTitle } from "../../utils/productDisplay";
 
 
@@ -13,14 +16,16 @@ const AdminDashboard = () => {
   const context = useContext(myContext);
   const { getAllProduct, getAllOrder, getAllUser } = context;
 
+  const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState("dashboard");
+  const logout = () => { clearStoredUser(); signOut(auth).catch(() => {}); navigate("/login"); };
   const initial = (user?.name || user?.email || "A").trim().charAt(0).toUpperCase();
   const revenue = getAllOrder.reduce((s, o) => s + (o.cartItems || []).reduce((a, i) => a + displayPrice(i) * (i.quantity || 1), 0), 0);
   const recent = [...getAllOrder].sort((a, b) => (b.time?.seconds || 0) - (a.time?.seconds || 0)).slice(0, 5);
   const stats = [[Package, getAllProduct.length, "Total Products"], [ShoppingBag, getAllOrder.length, "Total Orders"], [Users, getAllUser.length, "Total Users"], [Wallet, formatPrice(revenue), "Total Revenue"]];
 
   return (
-    <div className="flex flex-col md:flex-row min-h-screen bg-paper">
+    <div className="flex min-h-screen w-full max-w-full flex-col overflow-x-hidden bg-paper md:flex-row">
       {/* Sidebar */}
       <aside className="w-full md:w-64 shrink-0 bg-ink text-white p-5 flex flex-col shadow-lg">
         <h1 className="text-2xl font-bold mb-4">Admin Panel</h1>
@@ -71,11 +76,17 @@ const AdminDashboard = () => {
           >
             <Users size={20} /> Users
           </li>
+          <li>
+            <button type="button" onClick={logout} className="flex w-full items-center gap-3 rounded-lg p-3 text-left transition hover:bg-white/10">
+              <LogOut size={20} /> Logout
+            </button>
+          </li>
         </ul>
+        <Link to="/" className="mt-6 inline-block text-sm font-semibold text-white/80 hover:text-white hover:underline">Back to Shop</Link>
       </aside>
 
       {/* Main Content */}
-      <main className="flex-1 min-w-0 p-4 sm:p-8">
+      <main className="min-w-0 max-w-full flex-1 overflow-x-hidden p-4 sm:p-8">
         {activeTab === "dashboard" && (
           <div className="mx-auto max-w-7xl">
             <h2 className="text-2xl font-bold text-ink">Welcome, {user?.name || "Admin"}</h2>

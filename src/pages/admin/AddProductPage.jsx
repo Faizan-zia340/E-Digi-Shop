@@ -5,6 +5,7 @@ import toast from "react-hot-toast";
 import { fireDB } from "../../firebase/FirebaseConfig";
 import { useNavigate } from "react-router";
 import Loader from "../../components/loader/Loader";
+import AdminFormShell from "../../components/admins/AdminFormShell";
 
 const categoryList = [
   { name: "fashion" },
@@ -68,14 +69,8 @@ const AddProductPage = () => {
   };
 
   return (
-    <div className="flex justify-center items-center min-h-screen bg-paper px-4 py-8">
+    <AdminFormShell title="Add Product">
       {loading && <Loader />}
-      <div className="login_Form w-full max-w-md bg-white px-5 sm:px-8 py-6 border border-ice rounded-xl shadow-md">
-        <div className="mb-5">
-          <h2 className="text-center text-2xl font-bold text-ink">
-            Add Product
-          </h2>
-        </div>
 
         {/* Title */}
         <div className="mb-3">
@@ -114,7 +109,7 @@ const AddProductPage = () => {
             onChange={(e) =>
               setProduct({ ...product, productImageUrl: e.target.value })
             }
-            placeholder="Product Image Url"
+            placeholder="Product Image URL"
             className="bg-paper border text-ink border-ice px-2 py-2 w-full max-w-full rounded-md outline-none placeholder-gray-400"
           />
         </div>
@@ -133,7 +128,7 @@ const AddProductPage = () => {
             </option>
             {categoryList.map((value, index) => (
               <option key={index} value={value.name}>
-                {value.name}
+                {value.name.charAt(0).toUpperCase() + value.name.slice(1)}
               </option>
             ))}
           </select>
@@ -163,8 +158,7 @@ const AddProductPage = () => {
             Add Product
           </button>
         </div>
-      </div>
-    </div>
+    </AdminFormShell>
   );
 };
 
