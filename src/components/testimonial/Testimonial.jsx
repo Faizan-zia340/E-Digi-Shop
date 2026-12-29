@@ -1,7 +1,7 @@
-import { CreditCard, RotateCcw, Truck } from "lucide-react";
+import { Wallet, RotateCcw, Truck } from "lucide-react";
 const points = [
   { Icon: Truck, title: "Delivery across Pakistan", text: "Orders are packed after confirmation and sent to the address you give at checkout." },
-  { Icon: CreditCard, title: "Pay your way", text: "Choose cash on delivery, JazzCash or Easypaisa when you place your order." },
+  { Icon: Wallet, title: "Pay your way", text: "Choose cash on delivery, JazzCash or Easypaisa when you place your order." },
   { Icon: RotateCcw, title: "Easy returns", text: "If an item arrives damaged or different from its listing, contact us to arrange a return." },
 ];
 const Testimonial = () => (

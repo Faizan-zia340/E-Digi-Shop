@@ -4,8 +4,8 @@ import { Info } from "lucide-react";
 
 const Footer = () => {
   return (
-    <footer className="bg-ink text-ink body-font shadow-inner transition-all duration-300">
-      <div className="container px-5 py-6 mx-auto flex flex-col sm:flex-row items-center justify-between">
+    <footer className="bg-ink text-white overflow-hidden body-font shadow-inner transition-all duration-300">
+      <div className="container max-w-7xl px-5 py-6 mx-auto flex flex-wrap gap-4 flex-col sm:flex-row items-center justify-between">
         
         {/* Logo */}
         <Link
@@ -29,7 +29,7 @@ const Footer = () => {
         </p>
 
         {/* Social Media Icons */}
-        <div className="flex space-x-4 mt-4 sm:mt-0 justify-center sm:justify-end">
+        <div className="flex shrink-0 items-center gap-4 mt-4 sm:mt-0 justify-center sm:justify-end text-white">
           {/* Facebook */}
           <a
             href="#"

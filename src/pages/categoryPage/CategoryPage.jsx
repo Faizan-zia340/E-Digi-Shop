@@ -83,7 +83,7 @@ const CategoryPage = () => {
 
   return (
     <Layout>
-      <div className="py-10 bg-[#FAF8F3] min-h-screen">
+      <div className="py-10 bg-[#FAF8F3] min-h-[70vh]">
         {/*  Category Heading */}
         <h1 className="text-center text-3xl font-extrabold text-gray-800 mb-10 first-letter:uppercase">
           {categoryname} Products
@@ -96,7 +96,7 @@ const CategoryPage = () => {
         ) : (
           <div className="container mx-auto px-5 max-w-7xl">
             {filterProduct.length > 0 ? (
-              <div className="grid gap-8 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+              <div className={`grid gap-8 justify-center ${filterProduct.length === 1 ? "mx-auto max-w-sm grid-cols-1" : "sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4"}`}>
                 {filterProduct.map((item, index) => {
                   const { id, title, price, productImageUrl, category } = item;
                   const isInCart = cartItems.some((p) => p.id === item.id);
@@ -129,7 +129,7 @@ const CategoryPage = () => {
                         <img
                           src={productImage(item)} loading="lazy"
                           alt={displayTitle(title)}
-                          className="w-full h-60 object-cover"
+                          className={`w-full h-60 object-cover ${displayTitle(title).toLowerCase().includes("shirt") ? "object-[center_20%]" : "object-center"}`}
                         />
                         <span className="absolute top-3 left-3 bg-accent text-ink text-xs px-2 py-1 rounded-full shadow">
                           {displayCategory(category)}

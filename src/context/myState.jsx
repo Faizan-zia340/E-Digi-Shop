@@ -6,7 +6,7 @@ import { onAuthStateChanged } from 'firebase/auth';
 import { auth, fireDB } from '../firebase/FirebaseConfig';
 import { fetchProfile } from '../protectedRoute/AuthGuard';
 import toast from 'react-hot-toast';
-import { LOCAL_PRODUCTS, normalizeProduct } from '../utils/productDisplay';
+import { LOCAL_PRODUCTS, normalizeProduct, dedupeProducts } from '../utils/productDisplay';
 
 function MyState({ children }) {
     // Loading State 
@@ -36,7 +36,7 @@ function MyState({ children }) {
                 const locals = LOCAL_PRODUCTS.filter((x) => x.id === 'local-google-pixel-8'
                     ? !normalized.some((y) => y.title === 'Google Pixel 8')
                     : !cats.has(x.category));
-                setGetAllProduct([...normalized, ...locals]);
+                setGetAllProduct(dedupeProducts([...normalized, ...locals]));
                 setLoading(false);
             });
             return () => data;

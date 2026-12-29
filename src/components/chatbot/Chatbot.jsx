@@ -34,7 +34,7 @@ const Chatbot = () => {
       {open && (
         <section aria-label="E-Digi Shop help chat" className="mb-3 flex h-[28rem] w-[min(22rem,calc(100vw-2.5rem))] flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-2xl">
           <header className="flex items-center justify-between bg-ink px-4 py-3 text-white">
-            <div><h2 className="font-semibold">Shop help</h2><p className="text-xs text-[#8A5F00]">Delivery, returns and payments</p></div>
+            <div><h2 className="font-semibold">Shop help</h2><p className="text-xs text-amber-200">Delivery, returns and payments</p></div>
             <button type="button" aria-label="Close help chat" onClick={() => setOpen(false)}><X size={20} /></button>
           </header>
           <div className="flex-1 space-y-3 overflow-y-auto bg-paper p-4" aria-live="polite">
@@ -45,7 +45,7 @@ const Chatbot = () => {
           </div>
           <div className="flex flex-wrap gap-2 border-t p-3">
             {QUICK.map((q) => (
-              <button key={q} type="button" onClick={() => send(q)} className="rounded-full border border-accent px-3 py-1 text-xs font-medium text-accent hover:bg-[#EEF1F3]">{q}</button>
+              <button key={q} type="button" onClick={() => send(q)} className="rounded-full border border-accent px-3 py-1 text-xs font-semibold text-[#8A5F00] hover:bg-[#EEF1F3]">{q}</button>
             ))}
           </div>
           <form className="flex gap-2 border-t p-3" onSubmit={(e) => { e.preventDefault(); send(input); }}>

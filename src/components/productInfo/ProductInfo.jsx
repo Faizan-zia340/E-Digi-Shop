@@ -1,4 +1,4 @@
-import { formatPrice, displayTitle, productImage } from "../../utils/productDisplay";
+import { formatPrice, displayTitle, productImage, displayDescription } from "../../utils/productDisplay";
 import { useContext, useEffect, useState } from "react";
 import Layout from "../../components/layout/Layout";
 import myContext from "../../context/myContext";
@@ -101,7 +101,7 @@ const ProductInfo = () => {
                 Description
               </h3>
               <p className="text-gray-600 mb-8 leading-relaxed">
-                {product?.description || "No description available."}
+                {displayDescription(product?.description) || "No description available."}
               </p>
 
               {cartItems.some((p) => p.id === product.id) ? (

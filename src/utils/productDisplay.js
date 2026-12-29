@@ -44,7 +44,8 @@ const HD_IMAGES = [
   [/book|programming|novel/i, ["photo-1544716278-ca5e3f4abd8c"]],
   [/jacket/i, ["photo-1551028719-00167b16eac5"]],
   [/shirt/i, ["photo-1521572163474-6864f9cf17ab"]],
-  [/fashion|suit|cloth|dress|kurta/i, ["photo-1445205170230-053b83016050"]],
+  [/suit/i, ["photo-1507679799987-c73779587ccf"]],
+  [/fashion|cloth|dress|kurta/i, ["photo-1445205170230-053b83016050"]],
   [/home|kitchen|furniture/i, ["photo-1556911220-bff31c812dba"]],
   [/electronic|gadget|device/i, ["photo-1498049794561-7780e7231661"]],
 ];
@@ -79,10 +80,30 @@ export const normalizeProduct = (item = {}) => {
 // Stored images are often tiny thumbnails, so cards show a clean HD photo
 // matched to the product. It rotates by id so one category does not repeat.
 export const productImage = (item = {}) => {
+  const exact = EXACT_IMAGES[key(displayTitle(item.title || ""))];
+  if (exact) return exact;
   const text = `${displayTitle(item.title || "")} ${item.category || ""}`;
   const ids = HD_IMAGES.find(([pattern]) => pattern.test(text))?.[1]
     || ["photo-1472851294608-062f824d29cc"];
   const seed = String(item.id || item.title || "");
   const hash = [...seed].reduce((sum, ch) => sum + ch.charCodeAt(0), 0);
   return `https://images.unsplash.com/${ids[hash % ids.length]}?auto=format&fit=crop&w=1200&q=80`;
+};
+
+const EXACT_IMAGES = {
+  "google pixel 8": "https://commons.wikimedia.org/wiki/Special:FilePath/Pixel%208a.jpg?width=1200",
+  "samsung galaxy a55": "https://commons.wikimedia.org/wiki/Special:FilePath/Samsung%20Galaxy%20S24%2B.jpg?width=1200",
+  "lenovo ideapad laptop": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=1200&q=80",
+  "hp probook": "https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=1200&q=80",
+};
+export const displayDescription = (text = "") => String(text)
+  .replace(/programing/gi, "programming").replace(/eginner/gi, "beginner")
+  .replace(/fasion/gi, "fashion");
+export const dedupeProducts = (items = []) => {
+  const seen = new Set();
+  return items.filter((item) => {
+    const k = `${displayTitle(item.title).toLowerCase()}|${String(item.category || "").toLowerCase()}`;
+    if (seen.has(k)) return false;
+    seen.add(k); return true;
+  });
 };

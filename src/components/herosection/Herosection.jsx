@@ -17,7 +17,7 @@ const heroImages = [
     alt: "White and orange sneaker on a neutral background",
   },
   {
-    src: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=1600&q=80",
+    src: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=1600&q=80",
     alt: "Open book with coffee and glasses",
   },
 ];
@@ -59,7 +59,7 @@ const HeroSection = () => {
   };
 
   return (
-    <section className="w-full flex flex-col lg:flex-row items-center justify-center bg-paper px-6 lg:px-16 py-10 lg:py-20 overflow-hidden">
+    <section className="w-full flex flex-col lg:flex-row items-center justify-center bg-paper px-5 sm:px-8 lg:px-16 py-8 lg:py-14 gap-8 overflow-hidden">
       {/* Left Side: Text */}
       <motion.div
         initial={{ x: -100, opacity: 0 }}
@@ -98,7 +98,7 @@ const HeroSection = () => {
               key={currentImage}
               src={images[currentImage].src}
               alt={images[currentImage].alt}
-              className="w-full h-full object-cover object-center"
+              className="absolute inset-0 w-full h-full object-cover object-[center_35%]"
               initial={{ x: 200, opacity: 0 }}
               animate={{ x: 0, opacity: 1 }}
               exit={{ x: -200, opacity: 0 }}

@@ -1,5 +1,5 @@
 
-import { formatPrice, displayTitle, productImage, normalizeProduct, LOCAL_PRODUCTS } from "../../utils/productDisplay";
+import { formatPrice, displayTitle, productImage, normalizeProduct, LOCAL_PRODUCTS, displayDescription } from "../../utils/productDisplay";
 import { useContext, useEffect, useState } from "react";
 import Layout from "../../components/layout/Layout";
 import myContext from "../../context/myContext";
@@ -95,7 +95,7 @@ const ProductInfo = () => {
                       Description:
                     </h2>
                     <p className="text-gray-600 leading-relaxed">
-                      {product?.description}
+                      {displayDescription(product?.description)}
                     </p>
                   </div>
 

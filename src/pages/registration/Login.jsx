@@ -1,4 +1,5 @@
 
+import Layout from "../../components/layout/Layout";
 import { useContext, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import myContext from "../../context/myContext";
@@ -56,7 +57,7 @@ const Login = () => {
   };
 
   return (
-    <div className="flex justify-center items-center min-h-screen bg-[#FAF8F3]">
+    <Layout><div className="flex justify-center items-center min-h-[70vh] bg-paper px-4 py-10">
       {loading && <Loader />}
 
       <div className="w-full max-w-md p-8 bg-white border border-gray-200 rounded-2xl shadow-xl">
@@ -129,8 +130,7 @@ const Login = () => {
           </>
         )}
       </div>
-    </div>
+    </div></Layout>
   );
 };
-
 export default Login;
