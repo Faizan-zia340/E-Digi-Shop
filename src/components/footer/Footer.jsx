@@ -1,6 +1,7 @@
 
 import { Link } from "react-router-dom";
 import { Info } from "lucide-react";
+import Logo from "../logo/Logo";
 
 const Footer = () => {
   return (
@@ -12,9 +13,7 @@ const Footer = () => {
           to="/"
           className="flex items-center mb-4 sm:mb-0 hover:scale-105 transition-transform duration-300"
         >
-          <span className="text-2xl font-bold tracking-wide text-white drop-shadow-lg ">
-            E-Digi Shop
-          </span>
+<Logo size={40} textClassName="text-2xl" />
         </Link>
 
         {/* Copyright */}
@@ -28,11 +27,28 @@ const Footer = () => {
           </Link>
         </p>
 
+        {/* Legal links */}
+        <nav aria-label="Legal" className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm">
+          <Link to="/terms" className="text-gray-200 transition hover:text-accent hover:underline">
+            Terms
+          </Link>
+          <Link to="/returns" className="text-gray-200 transition hover:text-accent hover:underline">
+            Returns
+          </Link>
+          <Link to="/privacy-policy" className="text-gray-200 transition hover:text-accent hover:underline">
+            Privacy Policy
+          </Link>
+          <Link to="/cookies" className="text-gray-200 transition hover:text-accent hover:underline">
+            Cookies
+          </Link>
+        </nav>
+
         {/* Social Media Icons */}
         <div className="flex shrink-0 items-center gap-4 mt-4 sm:mt-0 justify-center sm:justify-end text-white">
           {/* Facebook */}
           <a
             href="#"
+            aria-label="Facebook"
             className="hover:text-[#8A5F00] transform hover:scale-110 transition-all duration-300"
           >
             <svg
@@ -50,6 +66,7 @@ const Footer = () => {
           {/* Twitter */}
           <a
             href="#"
+            aria-label="Twitter"
             className="hover:text-[#8A5F00] transform hover:scale-110 transition-all duration-300"
           >
             <svg
@@ -67,6 +84,7 @@ const Footer = () => {
           {/* Instagram */}
           <a
             href="#"
+            aria-label="Instagram"
             className="hover:text-[#8A5F00] transform hover:scale-110 transition-all duration-300"
           >
             <svg
@@ -86,6 +104,7 @@ const Footer = () => {
           {/* LinkedIn */}
           <a
             href="#"
+            aria-label="LinkedIn"
             className="hover:text-[#8A5F00] transform hover:scale-110 transition-all duration-300"
           >
             <svg

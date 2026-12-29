@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#3A0F24"/>
+  <rect y="612" width="1200" height="18" fill="#EAA400"/>
+  <rect x="96" y="150" width="72" height="10" rx="5" fill="#EAA400"/>
+  <text x="96" y="290" font-family="Arial, Helvetica, sans-serif" font-size="104" font-weight="700" fill="#FFFFFF">E-Digi Shop</text>
+  <text x="96" y="372" font-family="Arial, Helvetica, sans-serif" font-size="42" fill="#F4F6F7">Electronics, fashion, books and</text>
+  <text x="96" y="430" font-family="Arial, Helvetica, sans-serif" font-size="42" fill="#F4F6F7">everyday essentials</text>
+  <text x="96" y="524" font-family="Arial, Helvetica, sans-serif" font-size="34" fill="#EAA400">Cash on Delivery  |  JazzCash  |  Easypaisa</text>
+</svg>

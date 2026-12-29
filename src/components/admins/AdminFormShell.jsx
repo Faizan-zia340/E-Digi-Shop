@@ -1,3 +1,4 @@
+/* eslint-disable react/prop-types */
 import { Link, useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { clearCart } from "../../redux/cartSlice";
@@ -5,6 +6,7 @@ import { ArrowLeft, LayoutDashboard, LogOut, Package } from "lucide-react";
 import { signOut } from "firebase/auth";
 import { auth } from "../../firebase/FirebaseConfig";
 import { clearStoredSession, getStoredUser } from "../../utils/session";
+import Logo from "../logo/Logo";
 
 const AdminFormShell = ({ title, children }) => {
   const navigate = useNavigate();
@@ -20,7 +22,7 @@ const AdminFormShell = ({ title, children }) => {
   return (
     <div className="flex min-h-screen flex-col bg-paper md:flex-row">
       <aside className="w-full shrink-0 bg-ink p-5 text-white shadow-lg md:w-64">
-        <p className="text-2xl font-bold">Admin Panel</p>
+        <Logo size={40} textClassName="text-xl" /><p className="mt-2 text-sm font-semibold uppercase tracking-wide text-white/70">Admin Panel</p>
         <div className="mb-4 flex items-center gap-3 border-b border-white/20 py-4">
           <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-accent text-lg font-bold text-ink">{initial}</span>
           <div className="min-w-0">

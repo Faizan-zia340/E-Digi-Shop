@@ -1,5 +1,6 @@
 
 import Layout from "../../components/layout/Layout";
+import Logo from "../../components/logo/Logo";
 import { useContext, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import myContext from "../../context/myContext";
@@ -76,6 +77,7 @@ const Login = () => {
       {loading && <Loader />}
 
       <div className="w-full max-w-md p-8 bg-white border border-gray-200 rounded-2xl shadow-xl">
+        <div className="mb-5 flex justify-center text-ink"><Logo size={48} /></div>
         <h2 className="text-center text-3xl font-bold text-ink mb-2">{showReset ? "Reset password" : "Login"}</h2>
         <p className="text-center text-sm text-gray-600 mb-8">{showReset ? "Enter the email you used for your user or admin account. We will send you a link to set a new password." : "Use your user or admin account."}</p>
 
@@ -105,7 +107,7 @@ const Login = () => {
             </button>
 
             <div className="text-center mb-4">
-              <span className="text-gray-800">Don't have an account? </span>
+              <span className="text-gray-800">Don&apos;t have an account? </span>
               <Link to="/signup" className="text-[#8A5F00] font-bold hover:underline">
                 Signup
               </Link>

@@ -11,6 +11,7 @@ import OrderDetail from '../../components/admins/OrderDetail';
 import UserDetail from '../../components/admins/UserDetail'
 import { LayoutDashboard, Package, ShoppingBag, Users, Wallet, LogOut } from "lucide-react";
 import { formatPrice, displayPrice, displayTitle } from "../../utils/productDisplay";
+import Logo from "../../components/logo/Logo";
 
 
 const AdminDashboard = () => {
@@ -31,7 +32,7 @@ const AdminDashboard = () => {
     <div className="flex min-h-screen w-full max-w-full flex-col overflow-x-hidden bg-paper md:flex-row">
       {/* Sidebar */}
       <aside className="w-full md:w-64 shrink-0 bg-ink text-white p-5 flex flex-col shadow-lg">
-        <h1 className="text-2xl font-bold mb-4">Admin Panel</h1>
+        <div className="mb-4"><Logo size={40} textClassName="text-xl" /><p className="mt-2 text-sm font-semibold uppercase tracking-wide text-white/70">Admin Panel</p></div>
         <div className="flex items-center gap-3 border-b border-white/20 pb-4 mb-4">
           <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-accent text-lg font-bold text-ink">{initial}</span>
           <div className="min-w-0"><p className="truncate font-semibold">{user?.name || "Admin"}</p><p className="truncate text-sm text-white/70">{user?.email}</p></div>
