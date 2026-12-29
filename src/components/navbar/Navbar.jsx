@@ -62,7 +62,6 @@ const Navbar = () => {
           <Link to="/">Home</Link>
           <Link to="/allproduct">All Products</Link>
 
-          {!user && <Link to="/signup">Signup</Link>}
           {!user && <Link to="/login">Login</Link>}
 
           {user?.role === "user" && <Link to="/user-dashboard">User</Link>}
@@ -159,9 +158,6 @@ const Navbar = () => {
 
           {!user && (
             <>
-              <Link to="/signup" onClick={() => setMenuOpen(false)} className="block hover:text-gray-200 transition">
-                Signup
-              </Link>
               <Link to="/login" onClick={() => setMenuOpen(false)} className="block hover:text-gray-200 transition">
                 Login
               </Link>
