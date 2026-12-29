@@ -16,6 +16,7 @@ import { fireDB } from "../../firebase/FirebaseConfig";
 import BuyNowModal from "../../components/buyNowModal/BuyNowModal";
 import { Navigate, useNavigate } from "react-router";
 import { motion } from "framer-motion";
+import { EmptyState } from "../../components/ui/States";
 
 const CartPage = () => {
   const cartItems = useSelector((state) => state.cart);
@@ -132,9 +133,9 @@ const CartPage = () => {
   {/* Product info */}
   <div className="flex items-center gap-4">
     <img
-      src={productImage(item)} loading="lazy"
+      src={productImage(item)} loading="lazy" decoding="async" width="192" height="192"
       alt={displayTitle(title)}
-      className="w-20 h-20 sm:w-24 sm:h-24 rounded-lg object-cover border border-gray-200"
+      className="aspect-square w-20 sm:w-24 rounded-lg object-cover border border-gray-200"
     />
     <div>
       <h3 className="font-semibold text-gray-800 text-base sm:text-lg">{displayTitle(title)}</h3>
@@ -177,13 +178,7 @@ const CartPage = () => {
                   })}
                 </ul>
               ) : (
-                <motion.p
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  className="text-center text-gray-600 text-lg py-20"
-                >
-                   Your cart is empty.
-                </motion.p>
+                <EmptyState title="Your cart is empty" text="Add a product first, then come back here to place your order." />
               )}
             </section>
 

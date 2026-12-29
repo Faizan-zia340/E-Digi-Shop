@@ -4,7 +4,7 @@ import { useNavigate, useParams } from "react-router";
 import Layout from "../../components/layout/Layout";
 import { useContext, useEffect, useState } from "react";
 import myContext from "../../context/myContext";
-import Loader from "../../components/loader/Loader";
+import { ProductGridSkeleton, EmptyState } from "../../components/ui/States";
 import { useDispatch, useSelector } from "react-redux";
 import { addToCart, deleteFromCart } from "../../redux/cartSlice";
 import toast from "react-hot-toast";
@@ -63,16 +63,17 @@ const CategoryPage = () => {
       return;
     }
 
-    // Logged-in user (Firebase)
-    const itemRef = doc(fireDB, "wishlists", user.uid, "items", pid);
-    if (wishlist.includes(pid)) {
-      await deleteDoc(itemRef);
-      setWishlist(wishlist.filter((wid) => wid !== pid));
-      toast(" Removed from wishlist");
-    } else {
-      await setDoc(itemRef, { addedAt: Date.now() });
-      setWishlist([...wishlist, pid]);
-      toast(" Added to wishlist");
+    const wasWishlisted = wishlist.includes(pid);
+    const previous = wishlist;
+    setWishlist(wasWishlisted ? wishlist.filter((wid) => wid !== pid) : [...wishlist, pid]);
+    try {
+      const itemRef = doc(fireDB, "wishlists", user.uid, "items", pid);
+      if (wasWishlisted) await deleteDoc(itemRef);
+      else await setDoc(itemRef, { addedAt: Date.now() });
+      toast(wasWishlisted ? " Removed from wishlist" : " Added to wishlist");
+    } catch {
+      setWishlist(previous);
+      toast.error("Wishlist could not be updated");
     }
   };
 
@@ -89,10 +90,8 @@ const CategoryPage = () => {
           {categoryname} Products
         </h1>
 
-        {loading ? (
-          <div className="flex justify-center items-center py-20">
-            <Loader />
-          </div>
+        {loading && getAllProduct.length === 0 ? (
+          <div className="container mx-auto px-4 max-w-7xl"><ProductGridSkeleton count={4} /></div>
         ) : (
           <div className="container mx-auto px-5 max-w-7xl">
             {filterProduct.length > 0 ? (
@@ -127,9 +126,9 @@ const CategoryPage = () => {
                         className="relative cursor-pointer"
                       >
                         <img
-                          src={productImage(item)} loading="lazy"
+                          src={productImage(item)} loading="lazy" decoding="async" width="800" height="600"
                           alt={displayTitle(title)}
-                          className={`w-full h-60 object-cover ${displayTitle(title).toLowerCase().includes("shirt") ? "object-[center_20%]" : "object-center"}`}
+                          className={`aspect-[4/3] w-full object-cover ${displayTitle(title).toLowerCase().includes("shirt") ? "object-[center_20%]" : "object-center"}`}
                         />
                         <span className="absolute top-3 left-3 bg-accent text-ink text-xs px-2 py-1 rounded-full shadow">
                           {displayCategory(category)}
@@ -167,16 +166,7 @@ const CategoryPage = () => {
                 })}
               </div>
             ) : (
-              <div className="text-center py-20">
-                <img
-                  className="mx-auto mb-3 w-20"
-                  src="https://cdn-icons-png.flaticon.com/128/2748/2748614.png"
-                  alt="No Product"
-                />
-                <h2 className="text-lg text-gray-700 font-semibold">
-                  No {categoryname} products found
-                </h2>
-              </div>
+              <EmptyState title={`No ${categoryname} products yet`} text="This category is empty right now. Browse all products to see what is available today." />
             )}
           </div>
         )}

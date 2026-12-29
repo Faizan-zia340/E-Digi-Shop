@@ -71,12 +71,12 @@ const UserDashboard = () => {
                   <button onClick={() => navigate("/my-wishlist")} className="flex items-center gap-2 rounded-lg border border-ice px-4 py-2.5 font-semibold text-ink"><Heart size={18} /> Wishlist</button>
                 </div>
                 <h2 className="mb-3 mt-8 text-lg font-bold text-ink">Recent orders</h2>
-                <div className="space-y-3">{myOrders.length ? myOrders.slice(0, 3).map(orderCard) : <p className="rounded-xl bg-[#FAF8F3] p-4 text-gray-500">No orders yet.</p>}</div>
+                <div className="space-y-3">{myOrders.length ? myOrders.slice(0, 3).map(orderCard) : <div className="rounded-xl bg-[#FAF8F3] p-5"><p className="font-semibold text-ink">No orders yet</p><p className="mt-1 text-sm text-gray-600">When you place an order, it will appear here with its status.</p><button onClick={() => navigate("/allproduct")} className="mt-3 rounded-lg bg-accent px-4 py-2 font-semibold text-ink">Browse products</button></div>}</div>
               </div>
             )}
             {activeTab === "orders" && (
               <div><h2 className="mb-4 text-2xl font-bold text-ink">My Orders</h2>
-                <div className="space-y-3">{myOrders.length ? myOrders.map(orderCard) : <p className="rounded-xl bg-[#FAF8F3] p-4 text-gray-500">You have not placed any orders yet.</p>}</div></div>
+                <div className="space-y-3">{myOrders.length ? myOrders.map(orderCard) : <div className="rounded-xl bg-[#FAF8F3] p-5"><p className="font-semibold text-ink">You have not placed any orders yet</p><p className="mt-1 text-sm text-gray-600">Browse products and place your first order with Cash on Delivery, JazzCash or Easypaisa.</p><button onClick={() => navigate("/allproduct")} className="mt-3 rounded-lg bg-accent px-4 py-2 font-semibold text-ink">Browse products</button></div>}</div></div>
             )}
             {activeTab === "profile" && (
               <div className="max-w-md">

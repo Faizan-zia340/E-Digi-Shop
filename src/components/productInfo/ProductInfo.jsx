@@ -5,6 +5,7 @@ import myContext from "../../context/myContext";
 import { useParams } from "react-router";
 import { fireDB } from "../../firebase/FirebaseConfig";
 import { doc, getDoc } from "firebase/firestore";
+import { ProductGridSkeleton } from "../ui/States";
 import Loader from "../../components/loader/Loader";
 import { useDispatch, useSelector } from "react-redux";
 import { addToCart, deleteFromCart } from "../../redux/cartSlice";
@@ -56,9 +57,7 @@ const ProductInfo = () => {
     <Layout>
       <section className="h-screen flex items-center justify-center bg-[#FAF8F3] font-poppins overflow-hidden">
         {loading ? (
-          <div className="flex justify-center items-center">
-            <Loader />
-          </div>
+          <div className="mx-auto max-w-6xl px-4"><ProductGridSkeleton count={4} /></div>
         ) : (
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
@@ -74,7 +73,7 @@ const ProductInfo = () => {
               className="md:w-1/2 w-full relative group"
             >
               <img
-                src={productImage(product)} loading="lazy"
+                src={productImage(product)} loading="eager" fetchPriority="high"
                 alt={product?.title}
                 className="w-full h-[30rem] object-cover md:rounded-l-3xl group-hover:scale-105 transition-transform duration-700 ease-in-out"
               />

@@ -5,19 +5,19 @@ import { useEffect, useState } from "react";
 
 const heroImages = [
   {
-    src: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=1600&q=80",
+    src: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=1400&q=75&fm=webp",
     alt: "Laptop on a clean wooden desk",
   },
   {
-    src: "https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=1600&q=80",
+    src: "https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=1400&q=75&fm=webp",
     alt: "Neutral fashion clothing on a rail",
   },
   {
-    src: "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=1600&q=80",
+    src: "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=1400&q=75&fm=webp",
     alt: "White and orange sneaker on a neutral background",
   },
   {
-    src: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=1600&q=80",
+    src: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=1400&q=75&fm=webp",
     alt: "Open book with coffee and glasses",
   },
 ];
@@ -92,12 +92,12 @@ const HeroSection = () => {
 
       {/* Right Side: Image Slider */}
       <div className="w-full lg:w-1/2 flex justify-center items-center mt-8 lg:mt-0">
-        <div className="relative w-full lg:w-[85%] h-[260px] lg:h-[400px] flex items-center justify-center bg-gray-100 rounded-2xl shadow-lg overflow-hidden">
+        <div className="relative aspect-[4/3] w-full lg:w-[85%] max-h-[400px] flex items-center justify-center bg-gray-100 rounded-2xl shadow-lg overflow-hidden">
           <AnimatePresence mode="wait">
             <motion.img
               key={currentImage}
               src={images[currentImage].src}
-              alt={images[currentImage].alt}
+              alt={images[currentImage].alt} width="1400" height="1050" decoding="async" loading={currentImage === 0 ? "eager" : "lazy"}
               className="absolute inset-0 w-full h-full object-cover object-[center_35%]"
               initial={{ x: 200, opacity: 0 }}
               animate={{ x: 0, opacity: 1 }}

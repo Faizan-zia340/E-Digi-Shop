@@ -9,6 +9,7 @@ import { useDispatch } from "react-redux";
 import { addToCart } from "../../redux/cartSlice";
 import { Heart } from "lucide-react";
 import myContext from "../../context/myContext";
+import { EmptyState } from "../../components/ui/States";
 
 // Firebase imports
 import { auth, fireDB } from "../../firebase/FirebaseConfig";
@@ -71,13 +72,16 @@ const MyWishlist = () => {
       return;
     }
 
+    const previous = wishlist;
+    setWishlist(wishlist.filter((wid) => wid !== pid));
     try {
       const itemRef = doc(fireDB, "wishlists", user.uid, "items", pid);
       await deleteDoc(itemRef);
       toast(" Removed from wishlist");
     } catch (error) {
+      setWishlist(previous);
       console.error("Error removing from wishlist:", error);
-      toast.error("Error removing item");
+      toast.error("Wishlist could not be updated");
     }
   };
 
@@ -104,13 +108,7 @@ const MyWishlist = () => {
         </motion.h1>
 
         {wishlistedProducts.length === 0 ? (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            className="text-center text-gray-500 font-medium text-lg"
-          >
-            Your wishlist is empty. Add products you love!
-          </motion.div>
+          <div className="px-4"><EmptyState title="Your wishlist is empty" text="Tap the heart on any product and it will be saved here for later." /></div>
         ) : (
           <motion.div
             initial={{ opacity: 0 }}
@@ -140,21 +138,21 @@ const MyWishlist = () => {
                   {/* Product image */}
                   <div className="relative group">
                     <img
-                      src={productImage(item)} loading="lazy"
+                      src={productImage(item)} loading="lazy" decoding="async" width="800" height="600"
                       alt={displayTitle(title)}
                       onClick={() => navigate(`/productinfo/${id}`)}
-                      className="w-full h-64 object-cover rounded-2xl transition-transform duration-700 group-hover:scale-110 cursor-pointer"
+                      className="aspect-[4/3] w-full object-cover rounded-2xl transition-transform duration-700 group-hover:scale-110 cursor-pointer"
                     />
-                    <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-all duration-500 flex justify-center items-center gap-3">
+                    <div className="absolute inset-x-3 bottom-3 flex gap-2">
                       <button
                         onClick={() => addCart(item)}
-                        className="bg-accent hover:bg-[#D19400] text-ink font-semibold py-2 px-6 rounded-full shadow-md transition-all"
+                        className="flex-1 bg-accent hover:bg-[#D19400] text-ink font-semibold py-2 px-3 text-sm rounded-full shadow-md transition-all"
                       >
                         Add to Cart
                       </button>
                       <button
                         onClick={() => navigate(`/productinfo/${id}`)}
-                        className="bg-white text-ink font-semibold py-2 px-6 rounded-full shadow-md hover:bg-[#EEF1F3] transition-all"
+                        className="flex-1 bg-white text-ink font-semibold py-2 px-3 text-sm rounded-full shadow-md hover:bg-[#EEF1F3] transition-all"
                       >
                         View Details
                       </button>

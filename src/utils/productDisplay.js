@@ -87,14 +87,14 @@ export const productImage = (item = {}) => {
     || ["photo-1472851294608-062f824d29cc"];
   const seed = String(item.id || item.title || "");
   const hash = [...seed].reduce((sum, ch) => sum + ch.charCodeAt(0), 0);
-  return `https://images.unsplash.com/${ids[hash % ids.length]}?auto=format&fit=crop&w=1200&q=80`;
+  return `https://images.unsplash.com/${ids[hash % ids.length]}?auto=format&fit=crop&w=900&q=75&fm=webp`;
 };
 
 const EXACT_IMAGES = {
-  "google pixel 8": "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=1200&q=80",
-  "samsung galaxy a55": "https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?auto=format&fit=crop&w=1200&q=80",
-  "lenovo ideapad laptop": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=1200&q=80",
-  "hp probook": "https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=1200&q=80",
+  "google pixel 8": "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=900&q=75&fm=webp",
+  "samsung galaxy a55": "https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?auto=format&fit=crop&w=900&q=75&fm=webp",
+  "lenovo ideapad laptop": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=900&q=75&fm=webp",
+  "hp probook": "https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=900&q=75&fm=webp",
 };
 export const displayDescription = (text = "") => String(text)
   .replace(/programing/gi, "programming").replace(/eginner/gi, "beginner")

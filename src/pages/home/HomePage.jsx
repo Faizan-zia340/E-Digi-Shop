@@ -4,14 +4,10 @@ import Category from "../../components/./category/Category"
 import HomePageProductCard from "../../components/homePageProductCard/HomePageProductCard";
 import Track from "../../components/track/Track";
 import Testimonial from "../../components/testimonial/Testimonial";
-import Loader from "../../components/loader/Loader";
-import { useContext } from "react";
-import myContext from "../../context/myContext";
 
 
 
 const HomePage = () => {
-  const { loading, getAllProduct } = useContext(myContext);
 
     return(
         <Layout>
@@ -20,7 +16,6 @@ const HomePage = () => {
             <HomePageProductCard/>
            <Track/>
            <Testimonial/>
-         {loading && getAllProduct.length === 0 && <Loader/>}
             </Layout>
 
     );

@@ -6,6 +6,7 @@ import myContext from "../../context/myContext";
 import { useParams } from "react-router";
 import { fireDB } from "../../firebase/FirebaseConfig";
 import { doc, getDoc } from "firebase/firestore";
+import { ProductGridSkeleton } from "../../components/ui/States";
 import Loader from "../../components/loader/Loader";
 import { useDispatch, useSelector } from "react-redux";
 import { addToCart, deleteFromCart } from "../../redux/cartSlice";
@@ -58,17 +59,15 @@ const ProductInfo = () => {
     <Layout>
       <section className="py-5 lg:py-16 bg-paper">
         {loading ? (
-          <div className="flex justify-center items-center">
-            <Loader />
-          </div>
+          <div className="mx-auto max-w-6xl px-4"><ProductGridSkeleton count={4} /></div>
         ) : (
           <div className="max-w-6xl px-4 mx-auto">
             <div className="flex flex-wrap mb-24 -mx-4">
               {/* Left: Product Image */}
               <div className="w-full px-4 mb-8 md:w-1/2 md:mb-0">
                 <img
-                  className="w-full lg:h-[39em] object-cover rounded-xl shadow-lg"
-                  src={productImage(product)} loading="lazy"
+                  className="aspect-[4/3] w-full object-cover rounded-xl shadow-lg" width="1200" height="900" decoding="async"
+                  src={productImage(product)} loading="eager" fetchPriority="high"
                   alt={displayTitle(product?.title)}
                 />
               </div>

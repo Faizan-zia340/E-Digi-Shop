@@ -8,13 +8,14 @@ import toast from "react-hot-toast";
 import { addToCart, deleteFromCart } from "../../redux/cartSlice";
 import { motion } from "framer-motion";
 import { Heart } from "lucide-react";
+import { ProductGridSkeleton, EmptyState } from "../ui/States";
 import { fireDB } from "../../firebase/FirebaseConfig";
 import { doc, setDoc, deleteDoc } from "firebase/firestore";
 
 const HomePageProductCard = () => {
   const navigate = useNavigate();
   const context = useContext(myContext);
-  const { getAllProduct, user } = context;
+  const { getAllProduct, loading, user } = context;
 
   const cartItems = useSelector((state) => state.cart);
   const dispatch = useDispatch();
@@ -55,16 +56,17 @@ const HomePageProductCard = () => {
       return;
     }
 
-    // Logged-in user (Firebase)
-    const itemRef = doc(fireDB, "wishlists", user.uid, "items", pid);
-    if (wishlist.includes(pid)) {
-      await deleteDoc(itemRef);
-      setWishlist(wishlist.filter((wid) => wid !== pid));
-      toast(" Removed from wishlist");
-    } else {
-      await setDoc(itemRef, { addedAt: Date.now() });
-      setWishlist([...wishlist, pid]);
-      toast(" Added to wishlist");
+    const wasWishlisted = wishlist.includes(pid);
+    const previous = wishlist;
+    setWishlist(wasWishlisted ? wishlist.filter((wid) => wid !== pid) : [...wishlist, pid]);
+    try {
+      const itemRef = doc(fireDB, "wishlists", user.uid, "items", pid);
+      if (wasWishlisted) await deleteDoc(itemRef);
+      else await setDoc(itemRef, { addedAt: Date.now() });
+      toast(wasWishlisted ? " Removed from wishlist" : " Added to wishlist");
+    } catch {
+      setWishlist(previous);
+      toast.error("Wishlist could not be updated");
     }
   };
 
@@ -79,7 +81,8 @@ const HomePageProductCard = () => {
         Bestselling Products
       </h1>
 
-      <div className="container mx-auto px-6">
+      <div className="container mx-auto px-4 sm:px-6">
+        {loading && getAllProduct.length === 0 ? <ProductGridSkeleton /> : getAllProduct.length === 0 ? <EmptyState title="Products are not available right now" text="Please check again in a little while, or browse a category from the menu." /> : (
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -116,9 +119,9 @@ const HomePageProductCard = () => {
                   <div className="relative group">
                     <img
                       onClick={() => navigate(`/productinfo/${id}`)}
-                      src={productImage(item)} loading="lazy"
+                      src={productImage(item)} loading="lazy" decoding="async" width="800" height="600"
                       alt={displayTitle(title)}
-                      className="w-full h-64 object-cover rounded-2xl transition-transform duration-700 group-hover:scale-110 cursor-pointer"
+                      className="aspect-[4/3] w-full object-cover rounded-2xl transition-transform duration-700 group-hover:scale-110 cursor-pointer"
                     />
 
                     {/* Hover Overlay */}
@@ -161,6 +164,7 @@ const HomePageProductCard = () => {
               );
             })}
         </motion.div>
+        )}
       </div>
     </div>
   );
