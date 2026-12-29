@@ -3,11 +3,24 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useEffect, useState } from "react";
 
-// Images import karo taake deploy me bhi properly load ho
-import hero1 from "../pictures/herosection4.jpg";
-import hero2 from "../pictures/herosection6.jpg";
-import hero3 from "../pictures/herosection.jpg";
-import hero4 from "../pictures/herosection5.jpg";
+const heroImages = [
+  {
+    src: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=1600&q=80",
+    alt: "Laptop on a clean wooden desk",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=1600&q=80",
+    alt: "Neutral fashion clothing on a rail",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=1600&q=80",
+    alt: "White and orange sneaker on a neutral background",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=1600&q=80",
+    alt: "Open book with coffee and glasses",
+  },
+];
 
 const HeroSection = () => {
   const [textIndex, setTextIndex] = useState(0);
@@ -21,7 +34,7 @@ const HeroSection = () => {
     "Shop smarter with E-Digi Shop — Fashion, Electronics, Home, and more at your fingertips.",
   ];
 
-  const images = [hero1, hero2, hero3, hero4];
+  const images = heroImages;
 
   // Text slider
   useEffect(() => {
@@ -84,8 +97,8 @@ const HeroSection = () => {
           <AnimatePresence mode="wait">
             <motion.img
               key={currentImage}
-              src={images[currentImage]}
-              alt="E-Digi Shop"
+              src={images[currentImage].src}
+              alt={images[currentImage].alt}
               className="w-full h-full object-cover object-center"
               initial={{ x: 200, opacity: 0 }}
               animate={{ x: 0, opacity: 1 }}
