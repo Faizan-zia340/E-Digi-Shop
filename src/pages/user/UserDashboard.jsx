@@ -74,7 +74,7 @@ const UserDashboard = () => {
         </aside>
 
         {/* ===== Main Content ===== */}
-        <main className="flex-1 bg-white rounded-2xl shadow-lg border border-gray-200 p-6">
+        <main className="flex-1 min-w-0 bg-white rounded-2xl shadow-lg border border-gray-200 p-6">
           {/* Overview */}
 {activeTab === "overview" && (
   <div>

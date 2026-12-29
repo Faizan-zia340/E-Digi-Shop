@@ -68,11 +68,11 @@ const AddProductPage = () => {
   };
 
   return (
-    <div className="flex justify-center items-center h-screen">
+    <div className="flex justify-center items-center min-h-screen bg-paper px-4 py-8">
       {loading && <Loader />}
-      <div className="login_Form bg-purple-50 px-8 py-6 border border-purple-100 rounded-xl shadow-md">
+      <div className="login_Form w-full max-w-md bg-white px-5 sm:px-8 py-6 border border-ice rounded-xl shadow-md">
         <div className="mb-5">
-          <h2 className="text-center text-2xl font-bold text-violet-500">
+          <h2 className="text-center text-2xl font-bold text-ink">
             Add Product
           </h2>
         </div>
@@ -87,7 +87,7 @@ const AddProductPage = () => {
               setProduct({ ...product, title: e.target.value })
             }
             placeholder="Product Title"
-            className="bg-purple-50 border text-violet-500 border-purple-200 px-2 py-2 w-96 rounded-md outline-none placeholder-purple-300"
+            className="bg-paper border text-ink border-ice px-2 py-2 w-full max-w-full rounded-md outline-none placeholder-gray-400"
           />
         </div>
 
@@ -101,7 +101,7 @@ const AddProductPage = () => {
               setProduct({ ...product, price: e.target.value })
             }
             placeholder="Product Price"
-            className="bg-purple-50 border text-violet-500 border-purple-200 px-2 py-2 w-96 rounded-md outline-none placeholder-purple-300"
+            className="bg-paper border text-ink border-ice px-2 py-2 w-full max-w-full rounded-md outline-none placeholder-gray-400"
           />
         </div>
 
@@ -115,7 +115,7 @@ const AddProductPage = () => {
               setProduct({ ...product, productImageUrl: e.target.value })
             }
             placeholder="Product Image Url"
-            className="bg-purple-50 border text-violet-500 border-purple-200 px-2 py-2 w-96 rounded-md outline-none placeholder-purple-300"
+            className="bg-paper border text-ink border-ice px-2 py-2 w-full max-w-full rounded-md outline-none placeholder-gray-400"
           />
         </div>
 
@@ -126,7 +126,7 @@ const AddProductPage = () => {
             onChange={(e) =>
               setProduct({ ...product, category: e.target.value })
             }
-            className="w-full px-1 py-2 text-violet-500 bg-purple-50 border border-purple-200 rounded-md outline-none"
+            className="w-full px-1 py-2 text-ink bg-paper border border-ice rounded-md outline-none"
           >
             <option disabled value="">
               Select Product Category
@@ -149,7 +149,7 @@ const AddProductPage = () => {
             name="description"
             placeholder="Product Description"
             rows="5"
-            className="w-full px-2 py-1 text-violet-500 bg-purple-50 border border-purple-200 rounded-md outline-none placeholder-purple-300"
+            className="w-full px-2 py-1 text-ink bg-paper border border-ice rounded-md outline-none placeholder-gray-400"
           />
         </div>
 
@@ -158,7 +158,7 @@ const AddProductPage = () => {
           <button
             onClick={addProductFunction}
             type="button"
-            className="bg-violet-500 hover:bg-purple-600 w-full text-white text-center py-2 font-bold rounded-md"
+            className="bg-accent hover:bg-[#D19400] w-full text-ink text-center py-2 font-bold rounded-md"
           >
             Add Product
           </button>

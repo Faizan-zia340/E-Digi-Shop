@@ -14,10 +14,10 @@ const AdminDashboard = () => {
   const [activeTab, setActiveTab] = useState("dashboard");
 
   return (
-    <div className="flex min-h-screen bg-purple-50">
+    <div className="flex flex-col md:flex-row min-h-screen bg-paper">
       {/* Sidebar */}
-      <aside className="w-64 bg-gradient-to-b from-violet-600 to-purple-700 text-white p-5 flex flex-col shadow-lg">
-        <h1 className="text-2xl font-bold text-center mb-6 border-b border-violet-400 pb-3">
+      <aside className="w-full md:w-64 shrink-0 bg-ink text-white p-5 flex flex-col shadow-lg">
+        <h1 className="text-2xl font-bold text-center mb-6 border-b border-white/20 pb-3">
           Admin Panel
         </h1>
 
@@ -26,8 +26,8 @@ const AdminDashboard = () => {
             onClick={() => setActiveTab("dashboard")}
             className={`flex items-center gap-3 p-3 rounded-lg cursor-pointer transition ${
               activeTab === "dashboard"
-                ? "bg-violet-500"
-                : "hover:bg-violet-400/40"
+                ? "bg-accent text-ink"
+                : "hover:bg-white/10"
             }`}
           >
             <LayoutDashboard size={20} /> Dashboard
@@ -37,8 +37,8 @@ const AdminDashboard = () => {
             onClick={() => setActiveTab("products")}
             className={`flex items-center gap-3 p-3 rounded-lg cursor-pointer transition ${
               activeTab === "products"
-                ? "bg-violet-500"
-                : "hover:bg-violet-400/40"
+                ? "bg-accent text-ink"
+                : "hover:bg-white/10"
             }`}
           >
             <Package size={20} /> Products
@@ -48,8 +48,8 @@ const AdminDashboard = () => {
             onClick={() => setActiveTab("orders")}
             className={`flex items-center gap-3 p-3 rounded-lg cursor-pointer transition ${
               activeTab === "orders"
-                ? "bg-violet-500"
-                : "hover:bg-violet-400/40"
+                ? "bg-accent text-ink"
+                : "hover:bg-white/10"
             }`}
           >
             <ShoppingBag size={20} /> Orders
@@ -58,7 +58,7 @@ const AdminDashboard = () => {
           <li
             onClick={() => setActiveTab("users")}
             className={`flex items-center gap-3 p-3 rounded-lg cursor-pointer transition ${
-              activeTab === "users" ? "bg-violet-500" : "hover:bg-violet-400/40"
+              activeTab === "users" ? "bg-accent text-ink" : "hover:bg-white/10"
             }`}
           >
             <Users size={20} /> Users
@@ -67,16 +67,16 @@ const AdminDashboard = () => {
       </aside>
 
       {/* Main Content */}
-      <main className="flex-1 p-8">
+      <main className="flex-1 min-w-0 p-4 sm:p-8">
         {activeTab === "dashboard" && (
           <div>
-            <div className="bg-white rounded-2xl shadow-lg p-6 mb-8 text-center border border-violet-100">
+            <div className="bg-white rounded-2xl shadow-lg p-6 mb-8 text-center border border-ice">
               <img
                 src="https://cdn-icons-png.flaticon.com/128/2202/2202112.png"
                 alt="Admin"
-                className="w-24 h-24 rounded-full mx-auto mb-4 border-4 border-violet-300 shadow-md"
+                className="w-24 h-24 rounded-full mx-auto mb-4 border-4 border-accent shadow-md"
               />
-              <h2 className="text-xl font-bold text-violet-600">{user?.name}</h2>
+              <h2 className="text-xl font-bold text-ink">{user?.name}</h2>
               <p className="text-gray-600">{user?.email}</p>
               <p className="text-gray-500 text-sm mt-1">
                 Role: <span className="font-medium">{user?.role}</span>
@@ -84,26 +84,26 @@ const AdminDashboard = () => {
             </div>
 
             {/* Dashboard Cards */}
-            <div className="grid md:grid-cols-3 gap-6">
-              <div className="bg-gradient-to-r from-violet-100 to-purple-100 rounded-xl shadow p-5 text-center border border-violet-200 hover:scale-105 transition">
-                <Package size={40} className="mx-auto text-violet-600 mb-3" />
-                <h2 className="text-2xl font-bold text-violet-600">
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div className="bg-white rounded-xl shadow p-5 text-center border border-ice hover:scale-105 transition">
+                <Package size={40} className="mx-auto text-ink mb-3" />
+                <h2 className="text-2xl font-bold text-ink">
                   {getAllProduct.length}
                 </h2>
                 <p className="text-gray-600 font-medium">Total Products</p>
               </div>
 
-              <div className="bg-gradient-to-r from-violet-100 to-purple-100 rounded-xl shadow p-5 text-center border border-violet-200 hover:scale-105 transition">
-                <ShoppingBag size={40} className="mx-auto text-violet-600 mb-3" />
-                <h2 className="text-2xl font-bold text-violet-600">
+              <div className="bg-white rounded-xl shadow p-5 text-center border border-ice hover:scale-105 transition">
+                <ShoppingBag size={40} className="mx-auto text-ink mb-3" />
+                <h2 className="text-2xl font-bold text-ink">
                   {getAllOrder.length}
                 </h2>
                 <p className="text-gray-600 font-medium">Total Orders</p>
               </div>
 
-              <div className="bg-gradient-to-r from-violet-100 to-purple-100 rounded-xl shadow p-5 text-center border border-violet-200 hover:scale-105 transition">
-                <Users size={40} className="mx-auto text-violet-600 mb-3" />
-                <h2 className="text-2xl font-bold text-violet-600">
+              <div className="bg-white rounded-xl shadow p-5 text-center border border-ice hover:scale-105 transition">
+                <Users size={40} className="mx-auto text-ink mb-3" />
+                <h2 className="text-2xl font-bold text-ink">
                   {getAllUser.length}
                 </h2>
                 <p className="text-gray-600 font-medium">Total Users</p>
