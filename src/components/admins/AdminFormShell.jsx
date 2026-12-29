@@ -1,15 +1,18 @@
 import { Link, useNavigate } from "react-router-dom";
+import { useDispatch } from "react-redux";
+import { clearCart } from "../../redux/cartSlice";
 import { ArrowLeft, LayoutDashboard, LogOut, Package } from "lucide-react";
 import { signOut } from "firebase/auth";
 import { auth } from "../../firebase/FirebaseConfig";
-import { clearStoredUser, getStoredUser } from "../../utils/session";
+import { clearStoredSession, getStoredUser } from "../../utils/session";
 
 const AdminFormShell = ({ title, children }) => {
   const navigate = useNavigate();
+  const dispatch = useDispatch();
   const user = getStoredUser();
   const initial = (user?.name || user?.email || "A").trim().charAt(0).toUpperCase();
   const logout = () => {
-    clearStoredUser();
+    dispatch(clearCart()); clearStoredSession();
     signOut(auth).catch(() => {});
     navigate("/login");
   };

@@ -1,6 +1,8 @@
 import { useState, useContext } from "react";
-import { getStoredUser, clearStoredUser } from "../../utils/session";
+import { getStoredUser, clearStoredSession } from "../../utils/session";
 import { signOut } from "firebase/auth";
+import { useDispatch } from "react-redux";
+import { clearCart } from "../../redux/cartSlice";
 import { auth } from "../../firebase/FirebaseConfig";
 import Layout from "../../components/layout/Layout";
 import { LogOut, Package, Heart, User, LayoutDashboard, ShoppingBag, Wallet, BadgeCheck } from "lucide-react";
@@ -16,7 +18,8 @@ const UserDashboard = () => {
   const user = getStoredUser();
   const { getAllOrder } = useContext(myContext);
   const navigate = useNavigate();
-  const logout = () => { clearStoredUser(); signOut(auth).catch(() => {}); navigate("/login"); };
+  const dispatch = useDispatch();
+  const logout = () => { dispatch(clearCart()); clearStoredSession(); signOut(auth).catch(() => {}); navigate("/login"); };
   const myOrders = getAllOrder.filter((o) => o.userid === user?.uid).sort((a, b) => orderTime(b) - orderTime(a));
   const spent = myOrders.reduce((s, o) => s + orderTotal(o), 0);
   const initial = (user?.name || user?.email || "U").trim().charAt(0).toUpperCase();

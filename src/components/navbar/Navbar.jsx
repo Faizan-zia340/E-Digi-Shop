@@ -1,5 +1,5 @@
 
-import { getStoredUser, clearStoredUser } from "../../utils/session";
+import { getStoredUser, clearStoredSession } from "../../utils/session";
 import { signOut } from "firebase/auth";
 import { auth } from "../../firebase/FirebaseConfig";
 import { useEffect, useState } from "react";
@@ -8,7 +8,8 @@ import { collection, onSnapshot } from "firebase/firestore";
 import { fireDB } from "../../firebase/FirebaseConfig";
 import { safeParse } from "../../utils/session";
 import { Link, useNavigate } from "react-router-dom";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
+import { clearCart } from "../../redux/cartSlice";
 import { Search, Menu, X, ShoppingCart, Heart } from "lucide-react";
 import SearchBar from "../searchBar/SearchBar";
 
@@ -16,6 +17,7 @@ const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [showSearch, setShowSearch] = useState(false);
   const navigate = useNavigate();
+  const dispatch = useDispatch();
 
   const user = getStoredUser();
   const cartItems = useSelector((state) => state.cart);
@@ -38,7 +40,7 @@ const Navbar = () => {
   }, []);
 
   const logout = () => {
-    clearStoredUser(); signOut(auth).catch(() => {});
+    dispatch(clearCart()); setWishlistCount(0); clearStoredSession(); signOut(auth).catch(() => {});
     navigate("/login");
   };
 

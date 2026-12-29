@@ -1,7 +1,9 @@
 import { useState, useContext } from "react";
-import { clearStoredUser, getStoredUser } from "../../utils/session";
+import { clearStoredSession, getStoredUser } from "../../utils/session";
 import { Link, useNavigate } from "react-router-dom";
 import { signOut } from "firebase/auth";
+import { useDispatch } from "react-redux";
+import { clearCart } from "../../redux/cartSlice";
 import { auth } from "../../firebase/FirebaseConfig";
 import myContext from "../../context/myContext";
  import ProductDetail from '../../components/admins/ProductDetail'
@@ -17,8 +19,9 @@ const AdminDashboard = () => {
   const { getAllProduct, getAllOrder, getAllUser } = context;
 
   const navigate = useNavigate();
+  const dispatch = useDispatch();
   const [activeTab, setActiveTab] = useState("dashboard");
-  const logout = () => { clearStoredUser(); signOut(auth).catch(() => {}); navigate("/login"); };
+  const logout = () => { dispatch(clearCart()); clearStoredSession(); signOut(auth).catch(() => {}); navigate("/login"); };
   const initial = (user?.name || user?.email || "A").trim().charAt(0).toUpperCase();
   const revenue = getAllOrder.reduce((s, o) => s + (o.cartItems || []).reduce((a, i) => a + displayPrice(i) * (i.quantity || 1), 0), 0);
   const recent = [...getAllOrder].sort((a, b) => (b.time?.seconds || 0) - (a.time?.seconds || 0)).slice(0, 5);
