@@ -146,7 +146,7 @@ const UserDashboard = () => {
                 Order ID: <span className="text-ink">#{order.id}</span>
               </p>
               <p className="text-gray-600 text-sm mt-1">
-                Date: {order.date} — Status:{" "}
+                Date: {order.date}. Status:{" "}
                 <span className="text-green-600 font-semibold">{order.status}</span>
               </p>
               <div className="flex justify-between items-center mt-2">

@@ -27,11 +27,10 @@ const HeroSection = () => {
   const [currentImage, setCurrentImage] = useState(0);
 
   const texts = [
-    "Explore the latest in Fashion, Shirts, and Jackets — upgrade your wardrobe with style.",
-    "Find top deals on Mobiles, Laptops, and smart gadgets — technology that fits your life.",
-    "Step into comfort with our premium Shoes collection and elevate your daily look.",
-    "Discover everything for your Home and Books that inspire — all in one smart place.",
-    "Shop smarter with E-Digi Shop — Fashion, Electronics, Home, and more at your fingertips.",
+    "Order a phone or laptop today. Pay cash when it reaches your door.",
+    "Shirts, suits and shoes in one place. Check the price, add to cart, done.",
+    "Books for study and reading, delivered anywhere in Pakistan.",
+    "Pay with Cash on Delivery, JazzCash or Easypaisa. No card needed.",
   ];
 
   const images = heroImages;
@@ -69,7 +68,7 @@ const HeroSection = () => {
         className="w-full lg:w-1/2 flex flex-col justify-center text-left"
       >
         <h1 className="text-4xl lg:text-5xl font-extrabold text-ink mb-4 leading-tight">
-          Electronics, fashion and books, <span className="text-accent">delivered across Pakistan</span>
+          Phones, laptops, clothes and books, <span className="text-accent">in one shop</span>
         </h1>
 
         <motion.p

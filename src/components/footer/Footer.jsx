@@ -18,7 +18,7 @@ const Footer = () => {
 
         {/* Copyright */}
         <p className="text-sm text-gray-100 text-center sm:text-left">
-          © 2026 E-Digi Shop —
+          © 2026 E-Digi Shop,
           <Link
             to="/"
             className="text-gray-200 hover:text-white hover:underline transition-all duration-300 ml-1"
