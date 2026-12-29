@@ -73,7 +73,6 @@ const Terms = () => (
     title="Terms and Conditions"
     intro="These terms explain how ordering, prices, payment and delivery work at E-Digi Shop, and what we ask of you when you use the shop."
     sections={sections}
-    contact
     related={[
       { to: "/returns", label: "Returns and Refunds" },
       { to: "/privacy-policy", label: "Privacy Policy" },
