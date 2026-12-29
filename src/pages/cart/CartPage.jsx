@@ -1,4 +1,4 @@
-import { formatPrice, displayTitle, productImage } from "../../utils/productDisplay";
+import { formatPrice, displayTitle, displayCategory, displayPrice, productImage } from "../../utils/productDisplay";
 import { useDispatch, useSelector } from "react-redux";
 import Layout from "../../components/layout/Layout";
 import { Trash } from "lucide-react";
@@ -28,7 +28,7 @@ const CartPage = () => {
   const handleDecrement = (id) => dispatch(decrementQuantity(id));
 
   const cartItemTotal = cartItems.reduce((a, b) => a + b.quantity, 0);
-  const cartTotal = cartItems.reduce((a, b) => a + b.price * b.quantity, 0);
+  const cartTotal = cartItems.reduce((a, b) => a + displayPrice(b) * b.quantity, 0);
 
   useEffect(() => {
     localStorage.setItem("cart", JSON.stringify(cartItems));
@@ -132,8 +132,8 @@ const CartPage = () => {
     />
     <div>
       <h3 className="font-semibold text-gray-800 text-base sm:text-lg">{displayTitle(title)}</h3>
-      <p className="text-sm text-gray-500">{category}</p>
-      <p className="font-bold text-[#8A5F00] mt-1">{formatPrice(price)}</p>
+      <p className="text-sm text-gray-500">{displayCategory(category)}</p>
+      <p className="font-bold text-[#8A5F00] mt-1">{formatPrice(item)}</p>
     </div>
   </div>
 

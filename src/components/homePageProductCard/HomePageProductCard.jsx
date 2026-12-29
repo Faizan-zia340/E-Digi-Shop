@@ -153,7 +153,7 @@ const HomePageProductCard = () => {
                       {title}
                     </h1>
                     <p className="text-xl font-extrabold text-[#8A5F00] mt-1">
-                      {formatPrice(price)}
+                      {formatPrice(item)}
                     </p>
                   </div>
                 </motion.div>

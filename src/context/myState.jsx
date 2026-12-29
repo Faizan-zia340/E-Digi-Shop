@@ -4,6 +4,7 @@ import MyContext from './myContext';
 import { collection, deleteDoc, doc, onSnapshot, orderBy, query } from 'firebase/firestore';
 import { fireDB } from '../firebase/FirebaseConfig';
 import toast from 'react-hot-toast';
+import { LOCAL_PRODUCTS, normalizeProduct } from '../utils/productDisplay';
 
 function MyState({ children }) {
     // Loading State 
@@ -28,7 +29,12 @@ function MyState({ children }) {
                 QuerySnapshot.forEach((doc) => {
                     productArray.push({ ...doc.data(), id: doc.id });
                 });
-                setGetAllProduct(productArray);
+                const normalized = productArray.map(normalizeProduct);
+                const cats = new Set(normalized.map((x) => String(x.category || '').toLowerCase()));
+                const locals = LOCAL_PRODUCTS.filter((x) => x.id === 'local-google-pixel-8'
+                    ? !normalized.some((y) => y.title === 'Google Pixel 8')
+                    : !cats.has(x.category));
+                setGetAllProduct([...normalized, ...locals]);
                 setLoading(false);
             });
             return () => data;

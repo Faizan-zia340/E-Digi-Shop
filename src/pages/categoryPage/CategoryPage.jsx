@@ -1,4 +1,4 @@
-import { formatPrice, displayTitle, productImage } from "../../utils/productDisplay";
+import { formatPrice, displayTitle, displayCategory, productImage } from "../../utils/productDisplay";
 import { useNavigate, useParams } from "react-router";
 import Layout from "../../components/layout/Layout";
 import { useContext, useEffect, useState } from "react";
@@ -131,7 +131,7 @@ const CategoryPage = () => {
                           className="w-full h-60 object-cover"
                         />
                         <span className="absolute top-3 left-3 bg-accent text-ink text-xs px-2 py-1 rounded-full shadow">
-                          {category}
+                          {displayCategory(category)}
                         </span>
                       </div>
 
@@ -142,7 +142,7 @@ const CategoryPage = () => {
                             : displayTitle(title)}
                         </h2>
                         <p className="text-[#8A5F00] font-bold text-lg mb-3">
-                          {formatPrice(price)}
+                          {formatPrice(item)}
                         </p>
 
                         {isInCart ? (

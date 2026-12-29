@@ -1,5 +1,6 @@
 
 import { Link } from "react-router-dom";
+import { Info } from "lucide-react";
 
 const Footer = () => {
   return (
@@ -105,6 +106,10 @@ const Footer = () => {
           </a>
         </div>
       </div>
+      <p className="mx-auto flex max-w-3xl items-start justify-center gap-2 px-5 pb-6 text-center text-xs leading-relaxed text-gray-300">
+        <Info size={14} className="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
+        <span>Prices are checked against the Pakistan market and can change. Please confirm the final price when you place your order.</span>
+      </p>
     </footer>
   );
 };
