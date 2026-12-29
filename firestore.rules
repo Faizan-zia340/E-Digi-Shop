@@ -17,7 +17,7 @@ service cloud.firestore {
     }
 
     match /products/{productId} {
-      allow read: if validId(productId);
+      allow get, list: if true;
       allow create, update: if isAdmin() && validId(productId)
         && request.resource.data.category in ['fashion','shirt','jacket','mobile','laptop','shoes','home','books']
         && request.resource.data.title is string && request.resource.data.title.size() <= 160;
@@ -25,7 +25,8 @@ service cloud.firestore {
     }
 
     match /user/{userId} {
-      allow read: if validId(userId) && (isAdmin() || (signedIn() && request.auth.uid == userId));
+      allow get: if validId(userId) && (isAdmin() || (signedIn() && request.auth.uid == userId));
+      allow list: if isAdmin();
       allow create: if signedIn() && request.auth.uid == userId && validId(userId)
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.email == request.auth.token.email
@@ -53,12 +54,14 @@ service cloud.firestore {
         && request.resource.data.addressInfo.address is string && request.resource.data.addressInfo.address.size() <= 300
         && request.resource.data.addressInfo.mobileNumber.matches('^03[0-9]{9}$')
         && request.resource.data.addressInfo.pincode.matches('^[0-9]{5}$');
-      allow read: if validId(orderId) && (isAdmin() || (signedIn() && resource.data.userid == request.auth.uid));
+      allow get: if validId(orderId) && (isAdmin() || (signedIn() && resource.data.userid == request.auth.uid));
+      allow list: if isAdmin() || (signedIn() && resource.data.userid == request.auth.uid);
       allow update, delete: if isAdmin() && validId(orderId);
     }
 
     match /wishlists/{userId}/items/{itemId} {
-      allow read, write: if signedIn() && request.auth.uid == userId && validId(userId) && validId(itemId);
+      allow get, write: if signedIn() && request.auth.uid == userId && validId(userId) && validId(itemId);
+      allow list: if signedIn() && request.auth.uid == userId && validId(userId);
     }
 
     match /{document=**} {

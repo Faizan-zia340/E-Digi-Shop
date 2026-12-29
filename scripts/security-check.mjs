@@ -18,6 +18,11 @@ const checks = [
   ["rules own order only", rules.includes("resource.data.userid == request.auth.uid")],
   ["rules role cannot self assign", rules.includes("request.resource.data.role == 'user'")],
   ["rules deny rest", rules.includes("allow read, write: if false")],
+  ["products public get and list", rules.includes("allow get, list: if true;")],
+  ["user list admin only", rules.includes("allow list: if isAdmin();")],
+  ["order list owner or admin", rules.includes("allow list: if isAdmin() || (signedIn() && resource.data.userid == request.auth.uid);")],
+  ["wishlist list own only", rules.includes("allow list: if signedIn() && request.auth.uid == userId && validId(userId);")],
+  ["no validId read blocking list", !rules.includes("allow read: if validId(")],
 ];
 let failed = false;
 for (const [name, ok] of checks) { console.log(`${ok ? "PASS" : "FAIL"} ${name}`); failed ||= !ok; }
