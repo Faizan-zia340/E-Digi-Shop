@@ -1,7 +1,12 @@
+import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import Layout from "../../components/layout/Layout";
 
-const LegalPage = ({ title, intro, sections, related }) => (
+const LegalPage = ({ title, intro, sections, related }) => {
+  useEffect(() => {
+    document.title = `${title} | E-Digi Shop`;
+  }, [title]);
+  return (
   <Layout>
     <main className="bg-paper px-5 py-14">
       <article className="mx-auto max-w-3xl rounded-2xl border border-ice bg-white px-6 py-10 shadow-sm sm:px-10">
@@ -37,6 +42,7 @@ const LegalPage = ({ title, intro, sections, related }) => (
       </article>
     </main>
   </Layout>
-);
+  );
+};
 
 export default LegalPage;

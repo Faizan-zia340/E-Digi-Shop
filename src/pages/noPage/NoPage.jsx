@@ -1,9 +1,13 @@
+import { useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Home, LayoutGrid } from "lucide-react";
 import Layout from "../../components/layout/Layout";
 
 const NoPage = () => {
   const { pathname } = useLocation();
+  useEffect(() => {
+    document.title = "404 Page Not Found | E-Digi Shop";
+  }, []);
 
   return (
     <Layout>
@@ -29,7 +33,7 @@ const NoPage = () => {
               className="inline-flex items-center justify-center gap-2 rounded-full border border-ice bg-white px-6 py-3 font-semibold text-ink transition hover:bg-paper"
             >
               <LayoutGrid size={18} aria-hidden="true" />
-              Browse all products
+              Browse products
             </Link>
           </div>
         </div>
