@@ -12,6 +12,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { clearCart } from "../../redux/cartSlice";
 import { Search, Menu, X, ShoppingCart, Heart } from "lucide-react";
 import SearchBar from "../searchBar/SearchBar";
+import Logo from "../logo/Logo";
 
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -49,11 +50,9 @@ const Navbar = () => {
       <div className="container mx-auto px-4 py-3 flex justify-between items-center">
         {/*  Brand */}
         <Link to="/" className="relative group">
-          <h2 className="text-2xl md:text-3xl font-extrabold text-white tracking-wide">
-            <span className="inline-block transition-transform duration-500 group-hover:scale-110 group-hover:text-white drop-shadow-md ">
-              E-Digi Shop
-            </span>
-          </h2>
+          <span className="inline-block text-white transition-transform duration-500 group-hover:scale-105 drop-shadow-md">
+            <Logo size={42} textClassName="text-2xl md:text-3xl" />
+          </span>
           <div className="absolute -bottom-1 left-0 w-0 h-[2px] bg-white transition-all duration-500 group-hover:w-full" />
         </Link>
 

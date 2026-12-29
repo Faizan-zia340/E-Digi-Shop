@@ -1,6 +1,7 @@
 
 import { Link } from "react-router-dom";
 import { Info } from "lucide-react";
+import Logo from "../logo/Logo";
 
 const Footer = () => {
   return (
@@ -12,9 +13,7 @@ const Footer = () => {
           to="/"
           className="flex items-center mb-4 sm:mb-0 hover:scale-105 transition-transform duration-300"
         >
-          <span className="text-2xl font-bold tracking-wide text-white drop-shadow-lg ">
-            E-Digi Shop
-          </span>
+<Logo size={40} textClassName="text-2xl" />
         </Link>
 
         {/* Copyright */}

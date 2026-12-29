@@ -1,5 +1,6 @@
 
 import Layout from "../../components/layout/Layout";
+import Logo from "../../components/logo/Logo";
 import { useContext, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import myContext from "../../context/myContext";
@@ -75,6 +76,7 @@ const Signup = () => {
     <Layout><div className="flex justify-center items-center min-h-[70vh] bg-paper px-4 py-10">
       {loading && <Loader />}
       <div className="w-full max-w-md p-8 bg-white border border-gray-200 rounded-2xl shadow-xl">
+        <div className="mb-5 flex justify-center text-ink"><Logo size={48} /></div>
         <h2 className="text-center text-3xl font-bold text-ink mb-8">Signup</h2>
 
         <input aria-hidden="true" tabIndex={-1} autoComplete="off" className="hidden" value={website} onChange={(e) => setWebsite(e.target.value)} />

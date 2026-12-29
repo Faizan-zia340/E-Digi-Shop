@@ -1,3 +1,5 @@
 node_modules
 dist
 .vercel
+public/favicon.png
+public/favicon.ico
