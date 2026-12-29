@@ -11,6 +11,7 @@ export const cartSlice = createSlice({
         addToCart(state, action) {
             state.push(action.payload)
         },
+        clearCart() { return []; },
         deleteFromCart(state, action) {
             return state.filter(item => item.id != action.payload.id);
         },
@@ -37,6 +38,6 @@ export const cartSlice = createSlice({
 })
 
 // Action creators are generated for each case reducer function
-export const { addToCart, deleteFromCart, incrementQuantity, decrementQuantity } = cartSlice.actions
+export const { addToCart, clearCart, deleteFromCart, incrementQuantity, decrementQuantity } = cartSlice.actions
 
 export default cartSlice.reducer

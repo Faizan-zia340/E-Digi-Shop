@@ -4,7 +4,8 @@ import myContext from "../../context/myContext";
  import ProductDetail from '../../components/admins/ProductDetail'
 import OrderDetail from '../../components/admins/OrderDetail';
 import UserDetail from '../../components/admins/UserDetail'
-import { LayoutDashboard, Package, ShoppingBag, Users } from "lucide-react";
+import { LayoutDashboard, Package, ShoppingBag, Users, Wallet } from "lucide-react";
+import { formatPrice, displayPrice, displayTitle } from "../../utils/productDisplay";
 
 
 const AdminDashboard = () => {
@@ -13,14 +14,20 @@ const AdminDashboard = () => {
   const { getAllProduct, getAllOrder, getAllUser } = context;
 
   const [activeTab, setActiveTab] = useState("dashboard");
+  const initial = (user?.name || user?.email || "A").trim().charAt(0).toUpperCase();
+  const revenue = getAllOrder.reduce((s, o) => s + (o.cartItems || []).reduce((a, i) => a + displayPrice(i) * (i.quantity || 1), 0), 0);
+  const recent = [...getAllOrder].sort((a, b) => (b.time?.seconds || 0) - (a.time?.seconds || 0)).slice(0, 5);
+  const stats = [[Package, getAllProduct.length, "Total Products"], [ShoppingBag, getAllOrder.length, "Total Orders"], [Users, getAllUser.length, "Total Users"], [Wallet, formatPrice(revenue), "Total Revenue"]];
 
   return (
     <div className="flex flex-col md:flex-row min-h-screen bg-paper">
       {/* Sidebar */}
       <aside className="w-full md:w-64 shrink-0 bg-ink text-white p-5 flex flex-col shadow-lg">
-        <h1 className="text-2xl font-bold text-center mb-6 border-b border-white/20 pb-3">
-          Admin Panel
-        </h1>
+        <h1 className="text-2xl font-bold mb-4">Admin Panel</h1>
+        <div className="flex items-center gap-3 border-b border-white/20 pb-4 mb-4">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-accent text-lg font-bold text-ink">{initial}</span>
+          <div className="min-w-0"><p className="truncate font-semibold">{user?.name || "Admin"}</p><p className="truncate text-sm text-white/70">{user?.email}</p></div>
+        </div>
 
         <ul className="space-y-3">
           <li
@@ -70,45 +77,32 @@ const AdminDashboard = () => {
       {/* Main Content */}
       <main className="flex-1 min-w-0 p-4 sm:p-8">
         {activeTab === "dashboard" && (
-          <div>
-            <div className="bg-white rounded-2xl shadow-lg p-6 mb-8 text-center border border-ice">
-              <img
-                src="https://cdn-icons-png.flaticon.com/128/2202/2202112.png"
-                alt="Admin"
-                className="w-24 h-24 rounded-full mx-auto mb-4 border-4 border-accent shadow-md"
-              />
-              <h2 className="text-xl font-bold text-ink">{user?.name}</h2>
-              <p className="text-gray-600">{user?.email}</p>
-              <p className="text-gray-500 text-sm mt-1">
-                Role: <span className="font-medium">{user?.role}</span>
-              </p>
+          <div className="mx-auto max-w-7xl">
+            <h2 className="text-2xl font-bold text-ink">Welcome, {user?.name || "Admin"}</h2>
+            <p className="mt-1 text-gray-600">Store activity at a glance.</p>
+            <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+              {stats.map(([Icon, value, label]) => (
+                <div key={label} className="rounded-xl border border-ice bg-white p-5 shadow-sm">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent/20 text-[#8A5F00]"><Icon size={20} /></span>
+                  <p className="mt-3 text-2xl font-extrabold text-ink">{value}</p>
+                  <p className="text-sm text-gray-500">{label}</p>
+                </div>
+              ))}
             </div>
-
-            {/* Dashboard Cards */}
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              <div className="bg-white rounded-xl shadow p-5 text-center border border-ice hover:scale-105 transition">
-                <Package size={40} className="mx-auto text-ink mb-3" />
-                <h2 className="text-2xl font-bold text-ink">
-                  {getAllProduct.length}
-                </h2>
-                <p className="text-gray-600 font-medium">Total Products</p>
-              </div>
-
-              <div className="bg-white rounded-xl shadow p-5 text-center border border-ice hover:scale-105 transition">
-                <ShoppingBag size={40} className="mx-auto text-ink mb-3" />
-                <h2 className="text-2xl font-bold text-ink">
-                  {getAllOrder.length}
-                </h2>
-                <p className="text-gray-600 font-medium">Total Orders</p>
-              </div>
-
-              <div className="bg-white rounded-xl shadow p-5 text-center border border-ice hover:scale-105 transition">
-                <Users size={40} className="mx-auto text-ink mb-3" />
-                <h2 className="text-2xl font-bold text-ink">
-                  {getAllUser.length}
-                </h2>
-                <p className="text-gray-600 font-medium">Total Users</p>
-              </div>
+            <h3 className="mb-3 mt-8 text-lg font-bold text-ink">Recent orders</h3>
+            <div className="space-y-3">
+              {recent.length ? recent.map((order) => (
+                <article key={order.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-ice bg-white p-4 shadow-sm">
+                  <div className="min-w-0">
+                    <p className="truncate font-semibold text-ink">{(order.cartItems || []).map((i) => displayTitle(i.title)).join(", ") || "Order"}</p>
+                    <p className="text-sm text-gray-500">{order.addressInfo?.name || order.email} · {order.date} · {order.addressInfo?.paymentMethod || "Cash on Delivery"}</p>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <span className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold capitalize text-emerald-800">{order.status || "confirmed"}</span>
+                    <span className="font-bold text-ink">{formatPrice((order.cartItems || []).reduce((a, i) => a + displayPrice(i) * (i.quantity || 1), 0))}</span>
+                  </div>
+                </article>
+              )) : <p className="rounded-xl bg-white p-4 text-gray-500">No orders yet.</p>}
             </div>
           </div>
         )}

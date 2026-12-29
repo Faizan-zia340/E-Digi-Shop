@@ -2,7 +2,11 @@
 import { getStoredUser, clearStoredUser } from "../../utils/session";
 import { signOut } from "firebase/auth";
 import { auth } from "../../firebase/FirebaseConfig";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { onAuthStateChanged } from "firebase/auth";
+import { collection, onSnapshot } from "firebase/firestore";
+import { fireDB } from "../../firebase/FirebaseConfig";
+import { safeParse } from "../../utils/session";
 import { Link, useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { Search, Menu, X, ShoppingCart, Heart } from "lucide-react";
@@ -15,7 +19,23 @@ const Navbar = () => {
 
   const user = getStoredUser();
   const cartItems = useSelector((state) => state.cart);
-  const wishlistItems = useSelector((state) => state.wishlist || []); //  optional fallback
+  const [wishlistCount, setWishlistCount] = useState(0);
+  useEffect(() => {
+    let stop = () => {};
+    const unsubAuth = onAuthStateChanged(auth, (current) => {
+      stop();
+      if (!current) {
+        const read = () => setWishlistCount(safeParse("wishlist", []).length);
+        read();
+        const timer = setInterval(read, 1000);
+        stop = () => clearInterval(timer);
+      } else {
+        stop = onSnapshot(collection(fireDB, "wishlists", current.uid, "items"),
+          (snap) => setWishlistCount(snap.size), () => setWishlistCount(0));
+      }
+    });
+    return () => { stop(); unsubAuth(); };
+  }, []);
 
   const logout = () => {
     clearStoredUser(); signOut(auth).catch(() => {});
@@ -61,7 +81,7 @@ const Navbar = () => {
             className="flex items-center gap-1 bg-white/10 px-3 py-1 rounded-md hover:bg-white/20 transition"
           >
             <Heart size={20} />
-            ({wishlistItems.length})
+            ({wishlistCount})
           </Link>
 
           {/*  Cart */}
@@ -89,9 +109,9 @@ const Navbar = () => {
 
           <Link to="/my-wishlist" className="text-white relative">
             <Heart size={22} />
-            {wishlistItems.length > 0 && (
+            {wishlistCount > 0 && (
               <span className="absolute -top-2 -right-2 bg-white text-ink text-xs font-bold rounded-full px-1.5 py-0.5">
-                {wishlistItems.length}
+                {wishlistCount}
               </span>
             )}
           </Link>

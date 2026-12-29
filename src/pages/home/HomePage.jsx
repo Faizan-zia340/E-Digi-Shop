@@ -5,11 +5,14 @@ import HomePageProductCard from "../../components/homePageProductCard/HomePagePr
 import Track from "../../components/track/Track";
 import Testimonial from "../../components/testimonial/Testimonial";
 import Loader from "../../components/loader/Loader";
+import { useContext } from "react";
+import myContext from "../../context/myContext";
 
 
 
 const HomePage = () => {
-  
+  const { loading, getAllProduct } = useContext(myContext);
+
     return(
         <Layout>
             <Herosection/>
@@ -17,7 +20,7 @@ const HomePage = () => {
             <HomePageProductCard/>
            <Track/>
            <Testimonial/>
-         <Loader/>
+         {loading && getAllProduct.length === 0 && <Loader/>}
             </Layout>
 
     );

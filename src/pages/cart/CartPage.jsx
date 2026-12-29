@@ -4,6 +4,7 @@ import { useDispatch, useSelector } from "react-redux";
 import Layout from "../../components/layout/Layout";
 import { Trash } from "lucide-react";
 import {
+  clearCart,
   decrementQuantity,
   deleteFromCart,
   incrementQuantity,
@@ -13,12 +14,13 @@ import { useEffect, useState } from "react";
 import { Timestamp, addDoc, collection } from "firebase/firestore";
 import { fireDB } from "../../firebase/FirebaseConfig";
 import BuyNowModal from "../../components/buyNowModal/BuyNowModal";
-import { Navigate } from "react-router";
+import { Navigate, useNavigate } from "react-router";
 import { motion } from "framer-motion";
 
 const CartPage = () => {
   const cartItems = useSelector((state) => state.cart);
   const dispatch = useDispatch();
+  const navigate = useNavigate();
 
   const deleteCart = (item) => {
     dispatch(deleteFromCart(item));
@@ -85,7 +87,10 @@ const CartPage = () => {
         mobileNumber: "",
         paymentMethod: "Cash on Delivery",
       });
-      toast.success(" Order placed successfully!");
+      dispatch(clearCart());
+      localStorage.setItem("cart", "[]");
+      toast.success("Order placed successfully");
+      navigate(user?.role === "admin" ? "/admin-dashboard" : "/user-dashboard");
     } catch (error) {
       console.log(error);
       toast.error("Something went wrong");

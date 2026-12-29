@@ -38,7 +38,7 @@ function MyState({ children }) {
                     : !cats.has(x.category));
                 setGetAllProduct(dedupeProducts([...normalized, ...locals]));
                 setLoading(false);
-            });
+            }, () => setLoading(false));
             return () => data;
         } catch (error) {
             console.log(error);
@@ -71,7 +71,7 @@ function MyState({ children }) {
                 });
                 setGetAllOrder(orderArray);
                 setLoading(false);
-            });
+            }, () => setLoading(false));
             return () => data;
         } catch (error) {
             console.log(error);
@@ -117,7 +117,7 @@ function MyState({ children }) {
                 });
                 setGetAllUser(userArray);
                 setLoading(false);
-            });
+            }, () => setLoading(false));
             return () => data;
         } catch (error) {
             console.log(error);

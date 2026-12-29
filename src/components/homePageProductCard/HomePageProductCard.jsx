@@ -122,18 +122,18 @@ const HomePageProductCard = () => {
                     />
 
                     {/* Hover Overlay */}
-                    <div className="absolute inset-0 bg-black/40 opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition-all duration-500 flex flex-col justify-center items-center gap-3">
+                    <div className="absolute inset-x-3 bottom-3 flex gap-2">
                       {isInCart ? (
                         <button
                           onClick={() => deleteCart(item)}
-                          className="bg-red-500 hover:bg-red-600 text-white font-semibold w-40 py-2 px-4 text-center rounded-full transition-all shadow-md"
+                          className="bg-red-500 hover:bg-red-600 text-white font-semibold flex-1 py-2 px-3 text-sm text-center rounded-full transition-all shadow-md"
                         >
                           Remove from Cart
                         </button>
                       ) : (
                         <button
                           onClick={() => addCart(item)}
-                          className="bg-accent hover:bg-[#D19400] text-ink font-semibold w-40 py-2 px-4 text-center rounded-full transition-all shadow-md"
+                          className="bg-accent hover:bg-[#D19400] text-ink font-semibold flex-1 py-2 px-3 text-sm text-center rounded-full transition-all shadow-md"
                         >
                           Add to Cart
                         </button>
@@ -141,7 +141,7 @@ const HomePageProductCard = () => {
 
                       <button
                         onClick={() => navigate(`/productinfo/${id}`)}
-                        className="bg-white text-ink font-semibold w-40 py-2 px-4 text-center rounded-full shadow-md hover:bg-[#EEF1F3] transition-all"
+                        className="bg-white text-ink font-semibold flex-1 py-2 px-3 text-sm text-center rounded-full shadow-md hover:bg-[#EEF1F3] transition-all"
                       >
                         View Details
                       </button>

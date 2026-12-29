@@ -91,8 +91,8 @@ export const productImage = (item = {}) => {
 };
 
 const EXACT_IMAGES = {
-  "google pixel 8": "https://commons.wikimedia.org/wiki/Special:FilePath/Pixel%208a.jpg?width=1200",
-  "samsung galaxy a55": "https://commons.wikimedia.org/wiki/Special:FilePath/Samsung%20Galaxy%20S24%2B.jpg?width=1200",
+  "google pixel 8": "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=1200&q=80",
+  "samsung galaxy a55": "https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?auto=format&fit=crop&w=1200&q=80",
   "lenovo ideapad laptop": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=1200&q=80",
   "hp probook": "https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=1200&q=80",
 };
