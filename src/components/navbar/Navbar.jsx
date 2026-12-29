@@ -1,7 +1,15 @@
 
-import { useState } from "react";
+import { getStoredUser, clearStoredSession } from "../../utils/session";
+import { signOut } from "firebase/auth";
+import { auth } from "../../firebase/FirebaseConfig";
+import { useEffect, useState } from "react";
+import { onAuthStateChanged } from "firebase/auth";
+import { collection, onSnapshot } from "firebase/firestore";
+import { fireDB } from "../../firebase/FirebaseConfig";
+import { safeParse } from "../../utils/session";
 import { Link, useNavigate } from "react-router-dom";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
+import { clearCart } from "../../redux/cartSlice";
 import { Search, Menu, X, ShoppingCart, Heart } from "lucide-react";
 import SearchBar from "../searchBar/SearchBar";
 
@@ -9,33 +17,50 @@ const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [showSearch, setShowSearch] = useState(false);
   const navigate = useNavigate();
+  const dispatch = useDispatch();
 
-  const user = JSON.parse(localStorage.getItem("users"));
+  const user = getStoredUser();
   const cartItems = useSelector((state) => state.cart);
-  const wishlistItems = useSelector((state) => state.wishlist || []); // ✅ optional fallback
+  const [wishlistCount, setWishlistCount] = useState(0);
+  useEffect(() => {
+    let stop = () => {};
+    const unsubAuth = onAuthStateChanged(auth, (current) => {
+      stop();
+      if (!current) {
+        const read = () => setWishlistCount(safeParse("wishlist", []).length);
+        read();
+        const timer = setInterval(read, 1000);
+        stop = () => clearInterval(timer);
+      } else {
+        stop = onSnapshot(collection(fireDB, "wishlists", current.uid, "items"),
+          (snap) => setWishlistCount(snap.size), () => setWishlistCount(0));
+      }
+    });
+    return () => { stop(); unsubAuth(); };
+  }, []);
 
   const logout = () => {
-    localStorage.clear("users");
+    dispatch(clearCart()); setWishlistCount(0); clearStoredSession(); signOut(auth).catch(() => {});
     navigate("/login");
   };
 
   return (
-    <nav className="bg-gradient-to-r from-violet-600 to-purple-600 bg-opacity-90 backdrop-blur-md sticky top-0 z-50 shadow-lg transition-all duration-500">
+    <nav className="bg-ink bg-opacity-90 backdrop-blur-md sticky top-0 z-50 shadow-lg transition-all duration-500">
       <div className="container mx-auto px-4 py-3 flex justify-between items-center">
-        {/* ✅ Brand */}
+        {/*  Brand */}
         <Link to="/" className="relative group">
           <h2 className="text-2xl md:text-3xl font-extrabold text-white tracking-wide">
-            <span className="inline-block transition-transform duration-500 group-hover:scale-110 group-hover:text-white drop-shadow-md animate-pulse">
+            <span className="inline-block transition-transform duration-500 group-hover:scale-110 group-hover:text-white drop-shadow-md ">
               E-Digi Shop
             </span>
           </h2>
           <div className="absolute -bottom-1 left-0 w-0 h-[2px] bg-white transition-all duration-500 group-hover:w-full" />
         </Link>
 
-        {/* ✅ Desktop Nav */}
+        {/*  Desktop Nav */}
         <div className="hidden md:flex items-center space-x-6 text-white font-medium">
           <Link to="/">Home</Link>
-          <Link to="/allproduct">All Product</Link>
+          <Link to="/allproduct">All Products</Link>
 
           {!user && <Link to="/signup">Signup</Link>}
           {!user && <Link to="/login">Login</Link>}
@@ -52,16 +77,16 @@ const Navbar = () => {
             </span>
           )}
 
-          {/* ✅ Wishlist */}
+          {/*  Wishlist */}
           <Link
             to="/my-wishlist"
             className="flex items-center gap-1 bg-white/10 px-3 py-1 rounded-md hover:bg-white/20 transition"
           >
             <Heart size={20} />
-            ({wishlistItems.length})
+            ({wishlistCount})
           </Link>
 
-          {/* ✅ Cart */}
+          {/*  Cart */}
           <Link
             to="/cart"
             className="flex items-center gap-1 bg-white/10 px-3 py-1 rounded-md hover:bg-white/20 transition"
@@ -69,13 +94,13 @@ const Navbar = () => {
             <ShoppingCart size={20} />({cartItems.length})
           </Link>
 
-          {/* ✅ SearchBar */}
+          {/*  SearchBar */}
           <div className="w-56">
             <SearchBar />
           </div>
         </div>
 
-        {/* ✅ Mobile Controls */}
+        {/*  Mobile Controls */}
         <div className="flex items-center space-x-4 md:hidden">
           <button
             onClick={() => setShowSearch(!showSearch)}
@@ -86,9 +111,9 @@ const Navbar = () => {
 
           <Link to="/my-wishlist" className="text-white relative">
             <Heart size={22} />
-            {wishlistItems.length > 0 && (
-              <span className="absolute -top-2 -right-2 bg-white text-violet-700 text-xs font-bold rounded-full px-1.5 py-0.5">
-                {wishlistItems.length}
+            {wishlistCount > 0 && (
+              <span className="absolute -top-2 -right-2 bg-white text-ink text-xs font-bold rounded-full px-1.5 py-0.5">
+                {wishlistCount}
               </span>
             )}
           </Link>
@@ -96,7 +121,7 @@ const Navbar = () => {
           <Link to="/cart" className="text-white relative">
             <ShoppingCart size={22} />
             {cartItems.length > 0 && (
-              <span className="absolute -top-2 -right-2 bg-white text-violet-700 text-xs font-bold rounded-full px-1.5 py-0.5">
+              <span className="absolute -top-2 -right-2 bg-white text-ink text-xs font-bold rounded-full px-1.5 py-0.5">
                 {cartItems.length}
               </span>
             )}
@@ -111,25 +136,25 @@ const Navbar = () => {
         </div>
       </div>
 
-      {/* ✅ Mobile Search */}
+      {/*  Mobile Search */}
       {showSearch && (
         <div className="md:hidden bg-white/10 px-4 pb-3">
           <SearchBar />
         </div>
       )}
 
-      {/* ✅ Improved Mobile Dropdown */}
+      {/*  Improved Mobile Dropdown */}
       <div
         className={`md:hidden overflow-hidden transition-all duration-500 ease-in-out ${
           menuOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
         }`}
       >
-        <div className="bg-gradient-to-r from-violet-700 to-purple-700/95 text-white text-center space-y-3 py-4 font-medium rounded-b-2xl shadow-lg backdrop-blur-md">
+        <div className="bg-ink text-white text-center space-y-3 py-4 font-medium rounded-b-2xl shadow-lg backdrop-blur-md">
           <Link to="/" onClick={() => setMenuOpen(false)} className="block hover:text-gray-200 transition">
             Home
           </Link>
           <Link to="/allproduct" onClick={() => setMenuOpen(false)} className="block hover:text-gray-200 transition">
-            All Product
+            All Products
           </Link>
 
           {!user && (

@@ -1,9 +1,13 @@
 /* eslint-disable react/prop-types */
 import { useEffect, useState } from 'react';
 import MyContext from './myContext';
-import { collection, deleteDoc, doc, onSnapshot, orderBy, query } from 'firebase/firestore';
-import { fireDB } from '../firebase/FirebaseConfig';
+import { collection, deleteDoc, doc, onSnapshot, orderBy, query, where } from 'firebase/firestore';
+import { onAuthStateChanged } from 'firebase/auth';
+import { auth, fireDB } from '../firebase/FirebaseConfig';
+import { fetchProfile } from '../protectedRoute/AuthGuard';
 import toast from 'react-hot-toast';
+import { LOCAL_PRODUCTS, normalizeProduct, dedupeProducts } from '../utils/productDisplay';
+import { validId } from '../utils/security';
 
 function MyState({ children }) {
     // Loading State 
@@ -28,9 +32,14 @@ function MyState({ children }) {
                 QuerySnapshot.forEach((doc) => {
                     productArray.push({ ...doc.data(), id: doc.id });
                 });
-                setGetAllProduct(productArray);
+                const normalized = productArray.map(normalizeProduct);
+                const cats = new Set(normalized.map((x) => String(x.category || '').toLowerCase()));
+                const locals = LOCAL_PRODUCTS.filter((x) => x.id === 'local-google-pixel-8'
+                    ? !normalized.some((y) => y.title === 'Google Pixel 8')
+                    : !cats.has(x.category));
+                setGetAllProduct(dedupeProducts([...normalized, ...locals]));
                 setLoading(false);
-            });
+            }, () => setLoading(false));
             return () => data;
         } catch (error) {
             console.log(error);
@@ -50,10 +59,12 @@ function MyState({ children }) {
     const getAllOrderFunction = async () => {
         setLoading(true);
         try {
-            const q = query(
-                collection(fireDB, "order"),
-                orderBy('time')
-            );
+            const current = auth.currentUser;
+            if (!current) { setGetAllOrder([]); setLoading(false); return; }
+            const profile = await fetchProfile(current.uid);
+            const q = profile?.role === 'admin'
+                ? query(collection(fireDB, "order"), orderBy('time'))
+                : query(collection(fireDB, "order"), where('userid', '==', current.uid));
             const data = onSnapshot(q, (QuerySnapshot) => {
                 let orderArray = [];
                 QuerySnapshot.forEach((doc) => {
@@ -61,7 +72,7 @@ function MyState({ children }) {
                 });
                 setGetAllOrder(orderArray);
                 setLoading(false);
-            });
+            }, () => setLoading(false));
             return () => data;
         } catch (error) {
             console.log(error);
@@ -74,6 +85,7 @@ function MyState({ children }) {
     const deleteProduct = async (id) => {
         setLoading(true)
         try {
+            if (!validId(id)) throw new Error('Invalid order');
             await deleteDoc(doc(fireDB, 'order', id))
             toast.success('Order Deleted successfully')
             getAllOrderFunction();
@@ -90,16 +102,16 @@ function MyState({ children }) {
 
 
     /**========================================================================
-     *                           GET All User Function
+     *                           GET All Users Function
      *========================================================================**/
 
     const getAllUserFunction = async () => {
         setLoading(true);
         try {
-            const q = query(
-                collection(fireDB, "user"),
-                orderBy('time')
-            );
+            const current = auth.currentUser;
+            const profile = current ? await fetchProfile(current.uid) : null;
+            if (profile?.role !== 'admin') { setGetAllUser([]); setLoading(false); return; }
+            const q = query(collection(fireDB, "user"), orderBy('time'));
             const data = onSnapshot(q, (QuerySnapshot) => {
                 let userArray = [];
                 QuerySnapshot.forEach((doc) => {
@@ -107,7 +119,7 @@ function MyState({ children }) {
                 });
                 setGetAllUser(userArray);
                 setLoading(false);
-            });
+            }, () => setLoading(false));
             return () => data;
         } catch (error) {
             console.log(error);
@@ -117,8 +129,10 @@ function MyState({ children }) {
 
     useEffect(() => {
         getAllProductFunction();
-        getAllOrderFunction();
-        getAllUserFunction();
+        return onAuthStateChanged(auth, () => {
+            getAllOrderFunction();
+            getAllUserFunction();
+        });
     }, []);
     return (
         <MyContext.Provider value={{

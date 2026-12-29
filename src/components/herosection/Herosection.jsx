@@ -3,25 +3,37 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useEffect, useState } from "react";
 
-// Images import karo taake deploy me bhi properly load ho
-import hero1 from "../pictures/herosection4.jpg";
-import hero2 from "../pictures/herosection6.jpg";
-import hero3 from "../pictures/herosection.jpg";
-import hero4 from "../pictures/herosection5.jpg";
+const heroImages = [
+  {
+    src: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=1400&q=75&fm=webp",
+    alt: "Laptop on a clean wooden desk",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=1400&q=75&fm=webp",
+    alt: "Neutral fashion clothing on a rail",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=1400&q=75&fm=webp",
+    alt: "White and orange sneaker on a neutral background",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=1400&q=75&fm=webp",
+    alt: "Open book with coffee and glasses",
+  },
+];
 
 const HeroSection = () => {
   const [textIndex, setTextIndex] = useState(0);
   const [currentImage, setCurrentImage] = useState(0);
 
   const texts = [
-    "Explore the latest in Fashion, Shirts, and Jackets — upgrade your wardrobe with style.",
-    "Find top deals on Mobiles, Laptops, and smart gadgets — technology that fits your life.",
-    "Step into comfort with our premium Shoes collection and elevate your daily look.",
-    "Discover everything for your Home and Books that inspire — all in one smart place.",
-    "Shop smarter with E-Digi Shop — Fashion, Electronics, Home, and more at your fingertips.",
+    "Order a phone or laptop today. Pay cash when it reaches your door.",
+    "Shirts, suits and shoes in one place. Check the price, add to cart, done.",
+    "Books for study and reading, delivered anywhere in Pakistan.",
+    "Pay with Cash on Delivery, JazzCash or Easypaisa. No card needed.",
   ];
 
-  const images = [hero1, hero2, hero3, hero4];
+  const images = heroImages;
 
   // Text slider
   useEffect(() => {
@@ -47,7 +59,7 @@ const HeroSection = () => {
   };
 
   return (
-    <section className="w-full flex flex-col lg:flex-row items-center justify-center bg-gray-50 px-6 lg:px-16 py-10 lg:py-20 overflow-hidden">
+    <section className="w-full flex flex-col lg:flex-row items-center justify-center bg-paper px-5 sm:px-8 lg:px-16 py-8 lg:py-14 gap-8 overflow-hidden">
       {/* Left Side: Text */}
       <motion.div
         initial={{ x: -100, opacity: 0 }}
@@ -55,8 +67,8 @@ const HeroSection = () => {
         transition={{ duration: 0.8 }}
         className="w-full lg:w-1/2 flex flex-col justify-center text-left"
       >
-        <h1 className="text-4xl lg:text-5xl font-extrabold text-violet-800 mb-4 leading-tight">
-          Welcome to <span className="text-violet-600">E-Digi Shop</span>
+        <h1 className="text-4xl lg:text-5xl font-extrabold text-ink mb-4 leading-tight">
+          Phones, laptops, clothes and books, in one shop
         </h1>
 
         <motion.p
@@ -72,7 +84,7 @@ const HeroSection = () => {
 
         <button
           onClick={handleScroll}
-          className="bg-violet-600 hover:bg-violet-700 text-white py-3 px-6 rounded-lg w-max transition-all text-base font-medium shadow-md"
+          className="bg-accent hover:bg-[#D19400] text-ink py-3 px-6 rounded-lg w-max transition-all text-base font-medium shadow-md"
         >
           Shop Now
         </button>
@@ -80,13 +92,13 @@ const HeroSection = () => {
 
       {/* Right Side: Image Slider */}
       <div className="w-full lg:w-1/2 flex justify-center items-center mt-8 lg:mt-0">
-        <div className="relative w-full lg:w-[85%] h-[260px] lg:h-[400px] flex items-center justify-center bg-gray-100 rounded-2xl shadow-lg overflow-hidden">
+        <div className="relative aspect-[4/3] w-full lg:w-[85%] max-h-[400px] flex items-center justify-center bg-gray-100 rounded-2xl shadow-lg overflow-hidden">
           <AnimatePresence mode="wait">
             <motion.img
               key={currentImage}
-              src={images[currentImage]}
-              alt="E-Digi Shop"
-              className="w-full h-full object-cover object-center"
+              src={images[currentImage].src}
+              alt={images[currentImage].alt} width="1400" height="1050" decoding="async" loading={currentImage === 0 ? "eager" : "lazy"}
+              className="absolute inset-0 w-full h-full object-cover object-[center_35%]"
               initial={{ x: 200, opacity: 0 }}
               animate={{ x: 0, opacity: 1 }}
               exit={{ x: -200, opacity: 0 }}

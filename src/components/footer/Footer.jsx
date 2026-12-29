@@ -1,24 +1,25 @@
 
 import { Link } from "react-router-dom";
+import { Info } from "lucide-react";
 
 const Footer = () => {
   return (
-    <footer className="bg-gradient-to-r from-violet-500 to-purple-600 text-white body-font shadow-inner transition-all duration-300">
-      <div className="container px-5 py-6 mx-auto flex flex-col sm:flex-row items-center justify-between">
+    <footer className="bg-ink text-white overflow-hidden body-font shadow-inner transition-all duration-300">
+      <div className="container max-w-7xl px-5 py-6 mx-auto flex flex-wrap gap-4 flex-col sm:flex-row items-center justify-between">
         
         {/* Logo */}
         <Link
           to="/"
           className="flex items-center mb-4 sm:mb-0 hover:scale-105 transition-transform duration-300"
         >
-          <span className="text-2xl font-bold tracking-wide text-white drop-shadow-lg animate-pulse">
+          <span className="text-2xl font-bold tracking-wide text-white drop-shadow-lg ">
             E-Digi Shop
           </span>
         </Link>
 
         {/* Copyright */}
         <p className="text-sm text-gray-100 text-center sm:text-left">
-          © 2025 E-Digi Shop —
+          © 2026 E-Digi Shop,
           <Link
             to="/"
             className="text-gray-200 hover:text-white hover:underline transition-all duration-300 ml-1"
@@ -28,11 +29,11 @@ const Footer = () => {
         </p>
 
         {/* Social Media Icons */}
-        <div className="flex space-x-4 mt-4 sm:mt-0 justify-center sm:justify-end">
+        <div className="flex shrink-0 items-center gap-4 mt-4 sm:mt-0 justify-center sm:justify-end text-white">
           {/* Facebook */}
           <a
             href="#"
-            className="hover:text-violet-300 transform hover:scale-110 transition-all duration-300"
+            className="hover:text-[#8A5F00] transform hover:scale-110 transition-all duration-300"
           >
             <svg
               fill="currentColor"
@@ -49,7 +50,7 @@ const Footer = () => {
           {/* Twitter */}
           <a
             href="#"
-            className="hover:text-violet-300 transform hover:scale-110 transition-all duration-300"
+            className="hover:text-[#8A5F00] transform hover:scale-110 transition-all duration-300"
           >
             <svg
               fill="currentColor"
@@ -66,7 +67,7 @@ const Footer = () => {
           {/* Instagram */}
           <a
             href="#"
-            className="hover:text-violet-300 transform hover:scale-110 transition-all duration-300"
+            className="hover:text-[#8A5F00] transform hover:scale-110 transition-all duration-300"
           >
             <svg
               fill="none"
@@ -85,7 +86,7 @@ const Footer = () => {
           {/* LinkedIn */}
           <a
             href="#"
-            className="hover:text-violet-300 transform hover:scale-110 transition-all duration-300"
+            className="hover:text-[#8A5F00] transform hover:scale-110 transition-all duration-300"
           >
             <svg
               fill="currentColor"
@@ -105,6 +106,10 @@ const Footer = () => {
           </a>
         </div>
       </div>
+      <p className="mx-auto flex max-w-3xl items-start justify-center gap-2 px-5 pb-6 text-center text-xs leading-relaxed text-gray-300">
+        <Info size={14} className="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
+        <span>Prices are checked against the Pakistan market and can change. Please confirm the final price when you place your order.</span>
+      </p>
     </footer>
   );
 };

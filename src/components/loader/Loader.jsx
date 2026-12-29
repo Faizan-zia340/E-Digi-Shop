@@ -1,9 +1,9 @@
 const Loader = () => {
     return (
-        <div role="status" className=" absolute">
+        <div role="status" className="fixed inset-0 z-[60] flex items-center justify-center bg-paper/70 pointer-events-none">
             <svg
                 aria-hidden="true"
-                className="w-8 h-8 mr-2 text-purple-200 animate-spin fill-violet-500"
+                className="w-8 h-8 mr-2 text-[#8A5F00] animate-spin fill-accent"
                 viewBox="0 0 100 101"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"

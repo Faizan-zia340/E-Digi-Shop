@@ -5,7 +5,7 @@ export default {
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {
-    extend: {},
+    extend: { colors: { accent: '#EAA400', ink: '#3A0F24', paper: '#F4F6F7', ice: '#DDE2E6' } },
   },
   plugins: [],
 }
